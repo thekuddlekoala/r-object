@@ -8,7 +8,9 @@ Studio 0.751.0.7511593 for macOS (Apple GPU, Metal), Edit view of an unpublished
 
 `sun-maps/switch/` has 80 views of a field of small plates over a floor, for telling which shadow map each place takes: `sw*` for finding the rule, `hs*` held out (random suns, latitudes, cameras and places up to 900 studs from the origin). A hard sun (ShadowSoftness 0). Plate (i, k), i from -15 to 15 and k from -11 to 11, is `side` x 0.06 `pitch` x 0.8 `side` studs, `height` studs up, at target + `pitch` * (i + 0.13 k, k + 0.17 i) along X and Z. Saved in gray, with the corner under the same notice painted over. `sun-map-switch.png` shows three of them.
 
-`far-sun-shadows-2.png`: Studio, main at 00338a0c and the change, for `check-d150-n4-s0` and `soft-c4-f20-s1`.
+`sun-maps/caster-reach/` has 18 views (`cr2` to `cr4` for the second to fourth map) of a floor with 120 small plates about 2,000 studs up the sun, each over its own spot. `scenes.json` gives each plate's place, its spot (X, Z) and how far it lies along the sun from the world's origin. ShadowSoftness 0, 2234 x 1238, saved in gray, one take each. Measured from the map's sphere (its middle rounded to a quarter of its radius along the sun), the last plate to shadow its spot lies 2,000 studs out, within 1.2, in all six views of the second map and five of the third. In `cr3-f80-0` it is 15 studs short. In the fourth map it is within 3.1 in the four views at fields of view 30 and 50; at 80 hardly any plate casts. Some plates below the limit cast nothing either. Neither is explained.
+
+`far-sun-shadows-3.png`: Studio, main at 8c736a80 and the change, for `check-d150-n4-s0`.
 
 # Voxel light grid captures
 
