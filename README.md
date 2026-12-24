@@ -4,6 +4,10 @@ Studio 0.751.0.7511593 for macOS (Apple GPU, Metal), Edit view of an unpublished
 
 `sun-maps/scenes.json` has every scene: camera, ClockTime, ShadowSoftness and its parts (all SmoothPlastic, `c` a gray of 255, `t` Transparency). GeographicLatitude 38, Brightness 2, no ambient or environment light.
 
+`sun-maps/held-out/` has 24 more scenes (2234 x 1238), drawn at random: 26 blocks each, ClockTime 8.5 to 16.4, ShadowSoftness 0 to 0.8, fields of view 20 to 80, the camera 45 to 450 studs away, half of them aslant. No value was fitted to them. Studio showed a notice over the bottom right corner, which is painted over; leave it out.
+
+`far-sun-shadows-2.png`: Studio, main at 00338a0c and the change, for `check-d150-n4-s0` and `soft-c4-f20-s1`.
+
 # Voxel light grid captures
 
 `voxel-sun/` has the floor 670 studs from the camera, past the shadow maps' reach, beside and under a 60-stud plate, taken the same way. `voxel-sun/scenes.json` has the scenes. Every `vox-*` view waited nine seconds for the light grid to settle and was taken twice, the second time (`--b`) in reverse order. `far-*` are single takes.
