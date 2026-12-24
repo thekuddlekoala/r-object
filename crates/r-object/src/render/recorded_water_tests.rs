@@ -1,7 +1,7 @@
 // parity-page: doc-tests area=terrain
 //! Terrain's water against Studio 0.751.0.7511593 at quality 21 (studio-public-api, water-look: macOS, Apple M4 Pro). A flat pool
 //! without waves under a black sky, lit by the ambient light or the sun alone, seen from above. Each value is the median of a patch,
-//! which leaves out the glints of the ripples Studio draws on water.
+//! which leaves out the glints of the ripples. Without an install the water is smooth and has none.
 
 use glam::{IVec3, Vec3};
 use rbx_dom_weak::types::{CFrame, Color3, ContentId, Enum, Matrix3, Variant, Vector3};
@@ -9,9 +9,9 @@ use rbx_dom_weak::{InstanceBuilder, WeakDom};
 
 use super::camera::CameraSpec;
 use super::documented_tests::Studio;
-use super::recorded_scenes::Shot;
+use super::recorded_scenes::{Shot, Verdict};
 use super::{Background, ViewRequest};
-use crate::scene::Environment;
+use crate::scene::{Environment, Scene};
 use crate::scene::extract::extract;
 use crate::scene::load::Document;
 use crate::scene::terrain::{Cell, VOXELS, Voxels};
@@ -40,6 +40,37 @@ fn a_pool_over_plates_and_over_the_sky_shows_studios_colours() {
 	]);
 }
 
+/// The ripples fray the red plate's sides as far as in Studio. Without them it is a rectangle from 856 to 1084 across and from 708 to
+/// 940 down. The two takes are alike to the pixel, as the pool's WaterWaveSpeed is 0. Which way a side goes at a spot is Studio's own
+/// draw, so its picture is not matched pixel by pixel. Needs Roblox's default sky from an install.
+#[test]
+fn ripples_fray_a_plates_sides_as_studios() {
+	POOL.judged(|picture| {
+		let (mut outside, mut gaps, mut left, mut right) = (0, 0, usize::MAX, 0);
+		for y in (600..1100).step_by(4) {
+			for x in (700..1300).step_by(4) {
+				let [red, green, _] = picture.level([x, y]);
+				if red - green > 36.0 {
+					(left, right) = (left.min(x), right.max(x));
+					outside += i32::from(!(852..=1088).contains(&x) || !(704..=944).contains(&y));
+				} else {
+					gaps += i32::from((864..=1076).contains(&x) && (716..=932).contains(&y));
+				}
+			}
+		}
+		let (mut worst, mut misses) = (0.0f32, Vec::new());
+		let compared = [("points of red outside the rectangle", outside, 201, 40), ("points without red in it", gaps, 231, 40), ("farthest left", left as i32, 804, 12), ("farthest right", right as i32, 1136, 12)];
+		for (name, shown, studio, within) in compared {
+			let off = (shown - studio).abs();
+			worst = worst.max(off as f32);
+			if off > within {
+				misses.push(format!("{name}: {shown}, Studio {studio}"));
+			}
+		}
+		Verdict { worst, misses, of: compared.len() }
+	});
+}
+
 const TEAL: [f32; 3] = [0.05, 0.33, 0.36];
 /// Color3.fromRGB(128, 128, 128)
 const GREY: [f32; 3] = [128.0 / 255.0; 3];
@@ -51,6 +82,16 @@ fn seen(studio: &Studio, color: [f32; 3], transparency: f32, reflectance: f32, e
 
 /// [`seen`] from `height` studs over the water, the plates about as large in the picture as from 70.
 fn seen_from(height: f32, studio: &Studio, color: [f32; 3], transparency: f32, reflectance: f32, extra: Option<InstanceBuilder>, light: impl FnOnce(&mut Environment)) -> [[i32; 3]; 2] {
+	let scene = pool(studio, color, transparency, reflectance, extra, light, 0.0);
+	let pixels = from_above(studio, &scene, height, None);
+	[60, 140].map(|x| {
+		let patch: Vec<_> = (90..110).flat_map(|y| (x - 10..x + 10).map(move |x| (x, y))).map(|(x, y)| pixels[y * 200 + x]).collect();
+		[0, 1, 2].map(|channel| patch.iter().map(|pixel| i32::from(pixel[channel])).sum::<i32>() / patch.len() as i32)
+	})
+}
+
+/// A pool over a white and a black plate under a black sky.
+fn pool(studio: &Studio, color: [f32; 3], transparency: f32, reflectance: f32, extra: Option<InstanceBuilder>, light: impl FnOnce(&mut Environment), wave_speed: f32) -> Scene {
 	let mut voxels = Voxels::default();
 	for x in -10..10 {
 		for y in -6..0 {
@@ -62,16 +103,20 @@ fn seen_from(height: f32, studio: &Studio, color: [f32; 3], transparency: f32, r
 	let mut dom = WeakDom::new(InstanceBuilder::new("DataModel"));
 	let root = dom.root_ref();
 	let workspace = dom.insert(root, InstanceBuilder::new("Workspace"));
-	let water: [(&str, Variant); 5] = [
+	let water: [(&str, Variant); 6] = [
 		(VOXELS, Variant::BinaryString(voxels.encode().into())),
 		("WaterColor", Color3::new(color[0], color[1], color[2]).into()),
 		("WaterTransparency", transparency.into()),
 		("WaterReflectance", reflectance.into()),
 		("WaterWaveSize", 0.0f32.into()),
+		("WaterWaveSpeed", wave_speed.into()),
 	];
 	dom.insert(workspace, water.into_iter().fold(InstanceBuilder::new("Terrain"), |terrain, (name, value)| terrain.with_property(name, value)));
 	for (x, shade) in [(-10.0, 1.0), (10.0, 0.0)] {
 		dom.insert(workspace, plate(Vec3::new(x, -7.5, 0.0), Color3::new(shade, shade, shade)));
+	}
+	if let Some(extra) = extra {
+		dom.insert(workspace, extra);
 	}
 	let black = studio.flat("black.png", [0, 0, 0, 255]);
 	let sky = ["SkyboxBk", "SkyboxDn", "SkyboxFt", "SkyboxLf", "SkyboxRt", "SkyboxUp"].into_iter().fold(InstanceBuilder::new("Sky").with_property("CelestialBodiesShown", false), |sky, face| {
@@ -79,21 +124,19 @@ fn seen_from(height: f32, studio: &Studio, color: [f32; 3], transparency: f32, r
 	});
 	let lighting = dom.insert(root, InstanceBuilder::new("Lighting"));
 	dom.insert(lighting, sky);
-	if let Some(extra) = extra {
-		dom.insert(workspace, extra);
-	}
 	let mut scene = extract(&Document::new(dom));
 	let environment = &mut scene.environment;
 	(environment.ambient, environment.outdoor_ambient, environment.brightness) = (Vec3::ZERO, Vec3::ZERO, 0.0);
 	(environment.environment_diffuse_scale, environment.environment_specular_scale) = (0.0, 0.0);
 	light(environment);
-	let request = ViewRequest { width: 200, height: 200, camera: CameraSpec::LookAt { eye: [0.0, height, 0.02], target: [0.0; 3], fov: 2.0 * (70.0 * 10f32.to_radians().tan() / height).atan().to_degrees() }, background: Background::Color([0.0; 3]), bloom: false, ..Default::default() };
-	let (images, _) = studio.renderer.render(&scene, std::slice::from_ref(&request)).unwrap();
-	let pixels = images[0].rgba.as_chunks::<4>().0;
-	[60, 140].map(|x| {
-		let patch: Vec<_> = (90..110).flat_map(|y| (x - 10..x + 10).map(move |x| pixels[y * 200 + x])).collect();
-		[0, 1, 2].map(|channel| patch.iter().map(|pixel| i32::from(pixel[channel])).sum::<i32>() / patch.len() as i32)
-	})
+	scene
+}
+
+/// The scene's 200 x 200 pixels from `height` studs over the water, at a graphics quality level
+fn from_above(studio: &Studio, scene: &Scene, height: f32, quality: Option<u32>) -> Vec<[u8; 4]> {
+	let request = ViewRequest { width: 200, height: 200, camera: CameraSpec::LookAt { eye: [0.0, height, 0.02], target: [0.0; 3], fov: 2.0 * (70.0 * 10f32.to_radians().tan() / height).atan().to_degrees() }, background: Background::Color([0.0; 3]), bloom: false, quality, ..Default::default() };
+	let (images, _) = studio.renderer.render(scene, std::slice::from_ref(&request)).unwrap();
+	images[0].rgba.as_chunks::<4>().0.to_vec()
 }
 
 fn plate(position: Vec3, color: Color3) -> InstanceBuilder {
@@ -172,4 +215,64 @@ fn far_water_hides_what_is_under_it() {
 		let shown = seen_from(height, &studio, [0.0; 3], 1.0, 0.0, None, |environment| (environment.ambient, environment.outdoor_ambient) = (Vec3::splat(200.0 / 255.0), Vec3::splat(200.0 / 255.0)));
 		near(&format!("{height} studs away"), shown[0], [white; 3], 3);
 	}
+}
+
+/// The first map of the ripples' loop level and the thirteenth leaning along X all over, half the loop on: what is behind the water
+/// moves by 0.05 of the picture's width then, and by half of it half way between two maps. The same scene at the same time is the same
+/// picture, and a WaterWaveSpeed of 0 holds it still. Below graphics quality level 16 nothing moves, as with Glass: Studio's ripples
+/// bend from 16 and not at 1 to 15 (studio-public-api water-ripples, levels). The maps are the test's own.
+#[test]
+fn ripples_shift_what_is_behind_the_water_with_time() {
+	let studio = Studio::without_an_install("water-ripples");
+	for map in 1..=24 {
+		studio.installed_flat(&format!("textures/water/normal_{map:02}.dds"), [128, 128, 128, if map == 13 { 255 } else { 128 }]);
+	}
+	let edge_at = |quality: Option<u32>, speed: f32, time: f32| {
+		let mut scene = pool(&studio, [0.0; 3], 1.0, 0.0, None, ambient, speed);
+		crate::scene::terrain::advance(&mut scene, time);
+		let pixels = from_above(&studio, &scene, 70.0, quality);
+		// where the white plate on the left ends on the middle row
+		let end = (0..200).rfind(|x| pixels[100 * 200 + x][0] > 120).expect("the white plate") as i32;
+		(end, pixels)
+	};
+	let edge = |speed: f32, time: f32| edge_at(None, speed, time);
+	let (start, still) = edge(10.0, 0.0);
+	assert!((start - 99).abs() <= 1, "{start}");
+	assert_eq!(edge(0.0, 1.0).1, still, "a WaterWaveSpeed of 0");
+	let (leaning, first) = edge(10.0, 1.0);
+	assert!((leaning - start - 10).abs() <= 1, "{start}, then {leaning}");
+	assert_eq!(edge(10.0, 1.0).1, first, "the same time again");
+	assert_eq!(edge(10.0, 3.0).1, first, "a loop on");
+	let (between, _) = edge(10.0, 1.0 + 0.5 / 12.0);
+	assert!((between - start - 5).abs() <= 1, "{start}, then {between}");
+	for (quality, moved) in [(1, 0), (10, 0), (15, 0), (16, 10), (18, 10)] {
+		let (end, _) = edge_at(Some(quality), 10.0, 1.0);
+		assert!((end - start - moved).abs() <= 1, "level {quality}: {start}, then {end}");
+	}
+}
+
+/// The sun's glint on the ripples fades with the view depth, to none at the level's per-pixel radius: 73 studs at graphics quality
+/// level 7, 257 at 10 and 1,200 from 19; under PrioritizeLightingQuality false 30 at 10 and 57 at 11. So water 40 studs away has none
+/// through level 6, or 10. Studio's black sea under the sun alone, at every level (studio-public-api water-ripples, levels). The maps
+/// are the test's own, and flat.
+#[test]
+fn glints_reach_as_far_as_the_quality_level_lights_per_pixel() {
+	let studio = Studio::without_an_install("water-glints");
+	for map in 1..=24 {
+		studio.installed_flat(&format!("textures/water/normal_{map:02}.dds"), [128, 128, 128, 128]);
+	}
+	let glint = |quality: u32, prioritize: bool, brightness: f32| {
+		let scene = pool(&studio, [0.0; 3], 0.0, 0.0, None, |environment| {
+			(environment.brightness, environment.clock_time, environment.geographic_latitude) = (brightness, 12.0, 0.0);
+			environment.prioritize_lighting_quality = prioritize;
+		}, 0.0);
+		i32::from(from_above(&studio, &scene, 40.0, Some(quality))[100 * 200 + 100][0])
+	};
+	// as bright as at level 21 under a sun dimmed as much as the glint fades
+	for (quality, prioritize, radius) in [(1, true, 0.0), (6, true, 34.0), (7, true, 73.0), (10, true, 257.0), (16, true, 775.0), (10, false, 30.0), (11, false, 57.0), (14, false, 240.0), (18, false, 910.0)] {
+		let left = if radius > 40.0 { 1.0 - 40.0 / radius } else { 0.0 };
+		let (shown, faded) = (glint(quality, prioritize, 10.0), glint(21, true, 10.0 * left / (1.0 - 40.0 / 1200.0)));
+		assert!((shown - faded).abs() <= 1, "level {quality}, PrioritizeLightingQuality {prioritize}: {shown}, not {faded}");
+	}
+	assert!(glint(21, true, 10.0) > 30, "too dark to tell");
 }

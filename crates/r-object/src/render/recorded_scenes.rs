@@ -490,7 +490,7 @@ impl Shot {
 		self.held(|| {
 			let (mut scene, request) = self.read();
 			// (water and grass repeat: a picture two moments share is drawn once and counts twice)
-			let mut drawn: Vec<([f32; 2], f32, f32)> = Vec::new();
+			let mut drawn: Vec<([f32; 3], f32, f32)> = Vec::new();
 			for moment in 0..moments {
 				let time = moment as f32 * APART;
 				let at = crate::scene::terrain::moves_at(&scene, time);

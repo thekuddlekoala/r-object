@@ -284,11 +284,11 @@ fn top_heights(scene: &mut Scene, time: f32) -> Vec<f32> {
 }
 
 /// Terrain.WaterWaveSize "Sets the maximum height of Terrain water waves in studs. This is currently constrained to between 0
-/// and 1."
+/// and 1." In Studio they go 1.27 studs up and as far down per WaterWaveSize (studio-public-api water-ripples, waves).
 #[test]
-fn waves_are_at_most_wave_size_high() {
-	for (size, expected) in [(0.5f32, 0.5f32), (4.0, 1.0)] {
-		let mut scene = drawn(&pool(), vec![("WaterWaveSize", size.into()), ("WaterWaveSpeed", 60.0f32.into())]);
+fn waves_are_as_high_as_studios() {
+	for (size, expected) in [(0.5f32, 1.27f32), (1.0, 2.54), (4.0, 2.54)] {
+		let mut scene = drawn(&pool(), vec![("WaterWaveSize", size.into()), ("WaterWaveSpeed", 85.0f32.into())]);
 		let mut low = f32::INFINITY;
 		let mut high = f32::NEG_INFINITY;
 		for step in 0..64 {
@@ -297,27 +297,54 @@ fn waves_are_at_most_wave_size_high() {
 				high = high.max(height);
 			}
 		}
-		assert!(high - low <= expected + 1e-3 && high - low > expected * 0.5, "size {size}: {low} .. {high}");
+		// (the pool is too narrow for the crest of the longest)
+		assert!(high - low <= expected + 1e-3 && high - low > expected * 0.9, "size {size}: {low} .. {high}");
 	}
 	let mut still = drawn(&pool(), vec![("WaterWaveSize", 0.0f32.into())]);
 	let heights = top_heights(&mut still, 0.3);
 	assert!(heights.iter().all(|height| (height - heights[0]).abs() < 1e-4), "{heights:?}");
 }
 
-/// Terrain.WaterWaveSpeed "Sets how many times Terrain water waves will move up and down per minute. This is currently
-/// constrained to between 0 and 100."
+/// Studio's waves stand along Z and go along X: at a WaterWaveSize of 0.25 they are 42.5 studs long, a quarter of that from none to
+/// the highest (studio-public-api water-ripples, waves).
 #[test]
-fn waves_move_wave_speed_times_a_minute() {
-	let mut scene = drawn(&pool(), vec![("WaterWaveSize", 1.0f32.into()), ("WaterWaveSpeed", 30.0f32.into())]);
+fn waves_stand_along_z_and_go_along_x() {
+	let quarter = 42.5 / 4.0;
+	let height = |x: f32, z: f32, phase: f32| wave_height(x, z, 0.25, phase);
+	assert!(height(3.0, 0.0, 0.2).abs() < 1e-4, "none along Z = 0");
+	assert!((height(0.0, quarter, 0.0) - 0.3175).abs() < 1e-4 && (height(0.0, -quarter, 0.0) + 0.3175).abs() < 1e-4);
+	assert!(height(quarter, quarter, 0.0).abs() < 1e-4);
+	assert!((height(-quarter, quarter, 0.25) - 0.3175).abs() < 1e-4, "a quarter of the cycle on, the crest is a quarter of a wave nearer -X");
+}
+
+/// Terrain.WaterWaveSpeed "... This is currently constrained to between 0 and 100." In Studio the waves go that many studs a second
+/// (studio-public-api water-ripples, timed).
+#[test]
+fn waves_go_wave_speed_studs_a_second() {
+	let mut scene = drawn(&pool(), vec![("WaterWaveSize", 1.0f32.into()), ("WaterWaveSpeed", 42.5f32.into())]);
 	let start = top_heights(&mut scene, 0.0);
-	assert_eq!(top_heights(&mut scene, 2.0), start, "30 a minute: back after 2 s");
+	assert_eq!(top_heights(&mut scene, 2.0), start, "waves of 85 studs are back after 2 s");
 	assert_ne!(top_heights(&mut scene, 1.0), start, "half way through at 1 s");
 	let mut capped = drawn(&pool(), vec![("WaterWaveSize", 1.0f32.into()), ("WaterWaveSpeed", 1000.0f32.into())]);
 	let start = top_heights(&mut capped, 0.0);
-	assert_eq!(top_heights(&mut capped, 0.6), start, "capped at 100 a minute: back after 0.6 s");
+	assert_eq!(top_heights(&mut capped, 0.85), start, "capped at 100: back after 0.85 s");
 	let mut still = drawn(&pool(), vec![("WaterWaveSize", 1.0f32.into()), ("WaterWaveSpeed", 0.0f32.into())]);
 	let start = top_heights(&mut still, 0.0);
 	assert_eq!(top_heights(&mut still, 0.37), start);
+}
+
+/// The ripples run through their 24 maps in 20 seconds at a WaterWaveSpeed of 1, whatever the WaterWaveSize, and stand still at 0
+/// (studio-public-api water-ripples, timed).
+#[test]
+fn ripples_run_through_their_loop_with_wave_speed() {
+	for (speed, time, expected) in [(1.0f32, 0.0f32, 0.0f32), (1.0, 5.0, 6.0), (1.0, 20.0, 0.0), (10.0, 0.5, 6.0), (10.0, 2.0, 0.0), (100.0, 0.05, 6.0), (0.0, 7.3, 0.0)] {
+		for size in [0.0f32, 1.0] {
+			let mut scene = drawn(&pool(), vec![("WaterWaveSize", size.into()), ("WaterWaveSpeed", speed.into())]);
+			advance(&mut scene, time);
+			let water = scene.parts.iter().find(|part| part.path.ends_with(WATER_SUFFIX)).expect("water");
+			assert_eq!(water.ripples, Some(expected), "speed {speed}, {time} s, size {size}");
+		}
+	}
 }
 
 /// G:terrain "By default, terrain water ripples, oscillates, and shimmers with a subtle motion."; "Materials affect both the shape

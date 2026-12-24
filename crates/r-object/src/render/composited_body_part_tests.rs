@@ -329,6 +329,7 @@
 			geometry,
 			body_part: rig,
 			in_character: rig.is_some(),
+			ripples: None,
 			..lightgrid::tests::block(Vec3::ZERO, Vec3::ONE)
 		};
 		let mesh = || Geometry::MeshPart { mesh: "rbxasset://avatar/meshes/torso.mesh".into(), initial_size: Vec3::new(2.0, 2.0, 1.0), fidelity: 0 };

@@ -287,7 +287,8 @@ fn an_edit_changes_only_the_chunks_around_it() {
 	assert_eq!(live.terrain.meshed, meshed);
 }
 
-/// Water's waves move on their own: a frame that changes nothing is drawn again when they have.
+/// Water's waves and ripples move on their own: a frame that changes nothing is drawn again when they have, and not where
+/// WaterWaveSpeed is 0.
 #[test]
 fn water_is_not_still() {
 	let mut live = live(Mode::Kept);
@@ -296,12 +297,17 @@ fn water_is_not_still() {
 	let mut first = take(0);
 	first.file_roots.push(root_terrain(0.0));
 	first.terrain = Some(voxels.encode());
+	first.actions.push(set(0, TypedDeltaTarget::Terrain, "WaterWaveSpeed", TypedDeltaValue::Json(serde_json::json!(0.0))));
 	live.push_typed(first).unwrap();
 	live.frame().unwrap();
-	live.push_typed(take(1)).unwrap();
-	assert!(live.is_still_since_draw(), "the same step of the waves");
+	live.push_typed(take(30)).unwrap();
+	assert!(live.is_still_since_draw(), "a WaterWaveSpeed of 0");
+	let mut moving = take(31);
+	moving.actions.push(set(31, TypedDeltaTarget::Terrain, "WaterWaveSpeed", TypedDeltaValue::Json(serde_json::json!(10.0))));
+	live.push_typed(moving).unwrap();
+	live.frame().unwrap();
 	live.push_typed(take(60)).unwrap();
-	assert!(!live.is_still_since_draw(), "ten waves a minute, a second on");
+	assert!(!live.is_still_since_draw(), "half a second on");
 	// (a script that fades its colour meshes nothing again)
 	live.frame().unwrap();
 	let meshed = live.terrain.meshed;

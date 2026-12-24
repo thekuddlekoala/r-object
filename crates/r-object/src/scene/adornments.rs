@@ -655,6 +655,7 @@ impl Pieces<'_> {
 			body_part: None,
 			composite: None,
 			in_character: false,
+			ripples: None,
 			seed: super::part_seed(Vec3::from(cframe.translation), size),
 			collision: None,
 			referent: None,

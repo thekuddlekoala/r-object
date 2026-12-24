@@ -62,9 +62,19 @@ Cell `(x, y, z)` spans `4x` to `4x + 4` studs on each axis; cells past ±32000 (
     transparency, counted to 500 studs from the camera. The water closes from 250 studs away to 500, where nothing shows through.
   - WaterReflectance times 0.31 seen from above, up to 1 at grazing views, gives way to the sky.
   - Parts with Transparency and Glass do not show through it, as in Studio.
-  - Studio also moves small ripples over the water, which bend what is behind it and glint in the sun; r-object does not draw them.
-- Waves are two crossed sine trains whose trough-to-crest height is WaterWaveSize (at most 1) and which go up and down
-  WaterWaveSpeed times a minute (at most 100), drawn in 64 steps per cycle.
+  - Ripples bend what is behind it by up to 0.05 of the picture's width and height, whatever the depth or distance (from graphics
+    quality level 16, as Glass). They turn the sky's reflection by a quarter of their lean, and break the sun's highlight into
+    glints. The glints fade with the view depth to none where the level stops lighting parts per pixel: 73 studs at level 7, 257 at
+    10, 1,200 from 19, and none through 4. The ripples are a loop of 24 normal maps in the user's Studio install, read from there at
+    run time: without an install the water is smooth and has no glints. A tile is 20 studs wide, moved by its own tenths of a
+    tile at each corner of the 4-stud grid. Studio's are fixed by the place too: filling the same cells again gives the same
+    picture. How it draws them is not known, so here they are a hash of the corner, and a place does not look pixel by pixel as in Studio.
+  - The ripples run through 1.2 maps a second per WaterWaveSpeed, blended into one another in eighths, and stand still at 0.
+    WaterWaveSize does not change them. A scene at a given time always draws the same ripples.
+- Waves move the water's top 1.27 studs up and down per WaterWaveSize (at most 1). They stand along Z and go towards -X,
+  WaterWaveSpeed studs a second (at most 100), and are 85 studs times the root of WaterWaveSize long both ways, drawn in 64 steps
+  per cycle. They do not turn the water's normals. (Studio 0.751; the documentation gives the size as the most in studs and the speed
+  as times a minute.) The sides of the water keep the ripples of the axis they face (own).
 - With Decoration on, each upward-facing Grass triangle grows blades in its own slot's tint, even at a boundary with another
   material. There are 1.5 blades per square stud, GrassLength studs tall (0.1 to 1).
   They sway gently with no wind and lean along GlobalWind as it grows.

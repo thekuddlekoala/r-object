@@ -1419,6 +1419,7 @@ fn read_part(document: &Document, referent: Ref, instance: &Instance, skeletons:
 		body_part: character.as_ref().map(|character| character.rig_type),
 		composite: None,
 		in_character: characters.holds(document, instance),
+		ripples: None,
 		adorned: None,
 		seed,
 		collision,

@@ -10356,6 +10356,17 @@ impl Renderer {
 		if (matches!(part.geometry, Geometry::MeshPart { .. }) || tinted_faces) && tinted {
 			material.flags |= TEX_VERTEX_TINT;
 		}
+		if let Some(at) = part.ripples {
+			// the water's ripples: the two maps of its loop it is between, and how far (mesh.wgsl `water_ripple`). Roblox publishes no
+			// asset id for them, so they are read from the user's Studio install, and without one the water is smooth.
+			let maps = crate::scene::terrain::ripple_maps(at);
+			if maps.iter().all(|uri| self.load_texture_in(uri, TextureUse::Color, stand_ins).is_ok()) {
+				let [from, to] = maps;
+				material.key.color = Some(from);
+				material.key.emissive = Some(to);
+				material.offset = [at.fract(), 1.0];
+			}
+		}
 		material.pack_proofs = pack_proofs;
 		if let Some((maps, held)) = streaming {
 			maps.stream(self, &mut material, held);

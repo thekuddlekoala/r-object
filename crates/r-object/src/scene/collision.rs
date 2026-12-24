@@ -273,6 +273,7 @@ pub fn view(scene: &Scene, filter: Filter) -> (Scene, Summary) {
 			skeleton: None,
 			body_part: None,
 			in_character: false,
+			ripples: None,
 			composite: None,
 			..Part::clone(part)
 		}));

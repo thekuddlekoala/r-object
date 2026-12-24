@@ -31,7 +31,7 @@ struct Made {
 	path: String,
 	look: Look,
 	materials: Materials,
-	phases: (f32, f32),
+	phases: ((f32, f32), f32),
 }
 
 #[derive(Default)]

@@ -460,6 +460,8 @@ pub struct Part {
 	pub in_character: bool,
 	/// What an adornment's piece has that a part doesn't.
 	pub adorned: Option<Adorned>,
+	/// How far the ripples of the terrain's water are through their loop of maps ([`terrain::ripples`]); None for any other part.
+	pub ripples: Option<f32>,
 	/// Stands in for what Studio draws at random per part (some materials' texture offset, the
 	/// Organic noise offset; notes/materials.md "Random offsets"): [`part_seed`] of the part's position
 	/// and size as loaded. Studio draws them once per part and load (material-offsets), not again as

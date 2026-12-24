@@ -90,6 +90,7 @@ pub fn classify_part_diff(a: &Part, b: &Part) -> PartDiff {
 		body_part,
 		composite,
 		in_character,
+		ripples,
 		seed,
 		collision: _,
 		adorned,
@@ -119,6 +120,7 @@ pub fn classify_part_diff(a: &Part, b: &Part) -> PartDiff {
 		body_part: b_body_part,
 		composite: b_composite,
 		in_character: b_in_character,
+		ripples: b_ripples,
 		seed: b_seed,
 		collision: _,
 		adorned: b_adorned,
@@ -133,6 +135,7 @@ pub fn classify_part_diff(a: &Part, b: &Part) -> PartDiff {
 		&& *shadow_only == *b_shadow_only
 		&& *double_sided == *b_double_sided
 		&& *in_character == *b_in_character
+		&& *ripples == *b_ripples
 		&& *adorned == *b_adorned
 		&& *seed == *b_seed
 		&& *surfaces == *b_surfaces
