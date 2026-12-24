@@ -60,3 +60,7 @@ RMS error over the ball (inside 93 % of its radius), green channel of 255, after
 | Metal-lamp | 253.0 | 1.91 | 1.91 |
 | SmoothPlastic-lamp | 237.4 | 0.24 | 0.24 |
 | DiamondPlate-lamp | 248.2 | 27.84 | 27.84 |
+
+# Bloom by Size
+
+`bloom/` has a white Neon bar at night, taken the same way, as `bar-<Intensity>-<Size>-<Threshold>`; `bar-off` has the effect disabled and `bar-none` has none. `bloom/scenes.json` has the scenes.

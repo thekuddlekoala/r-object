@@ -1,0 +1,2770 @@
+[
+ {
+  "name": "bar-1-4-1",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       1
+      ],
+      [
+       "Size",
+       4
+      ],
+      [
+       "Threshold",
+       1
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-1-8-1",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       1
+      ],
+      [
+       "Size",
+       8
+      ],
+      [
+       "Threshold",
+       1
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-1-12-1",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       1
+      ],
+      [
+       "Size",
+       12
+      ],
+      [
+       "Threshold",
+       1
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-1-16-1",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       1
+      ],
+      [
+       "Size",
+       16
+      ],
+      [
+       "Threshold",
+       1
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-1-20-1",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       1
+      ],
+      [
+       "Size",
+       20
+      ],
+      [
+       "Threshold",
+       1
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-1-24-1",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       1
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       1
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-1-32-1",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       1
+      ],
+      [
+       "Size",
+       32
+      ],
+      [
+       "Threshold",
+       1
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-1-40-1",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       1
+      ],
+      [
+       "Size",
+       40
+      ],
+      [
+       "Threshold",
+       1
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-1-56-1",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       1
+      ],
+      [
+       "Size",
+       56
+      ],
+      [
+       "Threshold",
+       1
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-1-24-0.5",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       1
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       0.5
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-1-24-2",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       1
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-1-24-3",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       1
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       3
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-none",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ },
+ {
+  "name": "bar-off",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.6,
+         0.6,
+         0.6
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         60,
+         40,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.2,
+         7,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         -3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.Neon"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         1,
+         0.45,
+         0.1
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1.6,
+         1.6,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         3,
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ],
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0,
+    0,
+    16
+   ],
+   "target": [
+    0,
+    0,
+    0
+   ],
+   "fov": 50.0
+  }
+ }
+]
