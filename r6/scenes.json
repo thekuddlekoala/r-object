@@ -1,0 +1,2822 @@
+[
+ {
+  "name": "R6-graphic-g2",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "graphic": {
+      "texture": "rbxasset://textures/grid2.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-graphic-g4",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "graphic": {
+      "texture": "rbxasset://textures/grid4.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-graphic-g16",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "graphic": {
+      "texture": "rbxasset://textures/grid16.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-graphic-grad",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "graphic": {
+      "texture": "rbxasset://textures/gradient.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-graphic-skull",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "graphic": {
+      "texture": "rbxasset://textures/ui/Moments/Reactions/Animated/skull.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-graphic-editor",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "graphic": {
+      "texture": "rbxasset://textures/AvatarEditorImages/AvatarEditor.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-graphic-arrow",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "graphic": {
+      "texture": "rbxasset://textures/ui/VirtualCursor/cursorArrow@3x.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-graphic-list",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "graphic": {
+      "texture": "rbxasset://textures/ui/Settings/Radial/PlayerList@2x.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-shirt-g2",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "shirt": {
+      "template": "rbxasset://textures/grid2.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-shirt-g4",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "shirt": {
+      "template": "rbxasset://textures/grid4.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-shirt-g16",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "shirt": {
+      "template": "rbxasset://textures/grid16.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-shirt-skull",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "shirt": {
+      "template": "rbxasset://textures/ui/Moments/Reactions/Animated/skull.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-shirt-editor",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "shirt": {
+      "template": "rbxasset://textures/AvatarEditorImages/AvatarEditor.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-shirt-arrow",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "shirt": {
+      "template": "rbxasset://textures/ui/VirtualCursor/cursorArrow@3x.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    3.2,
+    -4.2
+   ],
+   "target": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-pants-g16",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "pants": {
+      "template": "rbxasset://textures/grid16.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    1.2,
+    -4.5
+   ],
+   "target": [
+    0.0,
+    1.1,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-pants-skull",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "pants": {
+      "template": "rbxasset://textures/ui/Moments/Reactions/Animated/skull.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    1.2,
+    -4.5
+   ],
+   "target": [
+    0.0,
+    1.1,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-pants-editor",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "pants": {
+      "template": "rbxasset://textures/AvatarEditorImages/AvatarEditor.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    1.2,
+    -4.5
+   ],
+   "target": [
+    0.0,
+    1.1,
+    0.0
+   ],
+   "fov": 40.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-graphic-g4-far",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "graphic": {
+      "texture": "rbxasset://textures/grid4.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    4.0,
+    -9.0
+   ],
+   "target": [
+    0.0,
+    2.8,
+    0.0
+   ],
+   "fov": 45.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-graphic-g16-far",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "graphic": {
+      "texture": "rbxasset://textures/grid16.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    4.0,
+    -9.0
+   ],
+   "target": [
+    0.0,
+    2.8,
+    0.0
+   ],
+   "fov": 45.0
+  },
+  "quality": 21
+ },
+ {
+  "name": "R6-shirt-skull-back",
+  "context": {
+   "rigs": [
+    {
+     "type": "R6",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "colors": [
+      [
+       "HeadColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "TorsoColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightArmColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "LeftLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ],
+      [
+       "RightLegColor3",
+       {
+        "$c3": [
+         0.8,
+         0.8,
+         0.8
+        ]
+       }
+      ]
+     ],
+     "shirt": {
+      "template": "rbxasset://textures/ui/Moments/Reactions/Animated/skull.png"
+     }
+    }
+   ],
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.64,
+         0.64,
+         0.64
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         64,
+         1,
+         64
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.0,
+    4.0,
+    9.0
+   ],
+   "target": [
+    0.0,
+    2.8,
+    0.0
+   ],
+   "fov": 45.0
+  },
+  "quality": 21
+ }
+]

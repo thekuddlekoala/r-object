@@ -1,0 +1,304 @@
+[
+ {
+  "name": "r15--graphic-g2",
+  "image": "rbxasset://textures/grid2.png",
+  "cls": "ShirtGraphic",
+  "prop": "Graphic",
+  "camera": {
+   "eye": [
+    0,
+    3.4,
+    -3.6
+   ],
+   "target": [
+    0,
+    3.2,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--graphic-g4",
+  "image": "rbxasset://textures/grid4.png",
+  "cls": "ShirtGraphic",
+  "prop": "Graphic",
+  "camera": {
+   "eye": [
+    0,
+    3.4,
+    -3.6
+   ],
+   "target": [
+    0,
+    3.2,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--graphic-g16",
+  "image": "rbxasset://textures/grid16.png",
+  "cls": "ShirtGraphic",
+  "prop": "Graphic",
+  "camera": {
+   "eye": [
+    0,
+    3.4,
+    -3.6
+   ],
+   "target": [
+    0,
+    3.2,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--graphic-skull",
+  "image": "rbxasset://textures/ui/Moments/Reactions/Animated/skull.png",
+  "cls": "ShirtGraphic",
+  "prop": "Graphic",
+  "camera": {
+   "eye": [
+    0,
+    3.4,
+    -3.6
+   ],
+   "target": [
+    0,
+    3.2,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--graphic-arrow",
+  "image": "rbxasset://textures/ui/VirtualCursor/cursorArrow@3x.png",
+  "cls": "ShirtGraphic",
+  "prop": "Graphic",
+  "camera": {
+   "eye": [
+    0,
+    3.4,
+    -3.6
+   ],
+   "target": [
+    0,
+    3.2,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--shirt-g2",
+  "image": "rbxasset://textures/grid2.png",
+  "cls": "Shirt",
+  "prop": "ShirtTemplate",
+  "camera": {
+   "eye": [
+    0,
+    3.4,
+    -3.6
+   ],
+   "target": [
+    0,
+    3.2,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--shirt-g4",
+  "image": "rbxasset://textures/grid4.png",
+  "cls": "Shirt",
+  "prop": "ShirtTemplate",
+  "camera": {
+   "eye": [
+    0,
+    3.4,
+    -3.6
+   ],
+   "target": [
+    0,
+    3.2,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--shirt-g16",
+  "image": "rbxasset://textures/grid16.png",
+  "cls": "Shirt",
+  "prop": "ShirtTemplate",
+  "camera": {
+   "eye": [
+    0,
+    3.4,
+    -3.6
+   ],
+   "target": [
+    0,
+    3.2,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--shirt-skull",
+  "image": "rbxasset://textures/ui/Moments/Reactions/Animated/skull.png",
+  "cls": "Shirt",
+  "prop": "ShirtTemplate",
+  "camera": {
+   "eye": [
+    0,
+    3.4,
+    -3.6
+   ],
+   "target": [
+    0,
+    3.2,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--pants-g4",
+  "image": "rbxasset://textures/grid4.png",
+  "cls": "Pants",
+  "prop": "PantsTemplate",
+  "camera": {
+   "eye": [
+    0,
+    1.3,
+    -3.6
+   ],
+   "target": [
+    0,
+    1.1,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--pants-g16",
+  "image": "rbxasset://textures/grid16.png",
+  "cls": "Pants",
+  "prop": "PantsTemplate",
+  "camera": {
+   "eye": [
+    0,
+    1.3,
+    -3.6
+   ],
+   "target": [
+    0,
+    1.1,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--pants-skull",
+  "image": "rbxasset://textures/ui/Moments/Reactions/Animated/skull.png",
+  "cls": "Pants",
+  "prop": "PantsTemplate",
+  "camera": {
+   "eye": [
+    0,
+    1.3,
+    -3.6
+   ],
+   "target": [
+    0,
+    1.1,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--arm-g4",
+  "image": "rbxasset://textures/grid4.png",
+  "cls": "Shirt",
+  "prop": "ShirtTemplate",
+  "camera": {
+   "eye": [
+    4.2,
+    3.4,
+    -0.4
+   ],
+   "target": [
+    0,
+    3.0,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--arm-g16",
+  "image": "rbxasset://textures/grid16.png",
+  "cls": "Shirt",
+  "prop": "ShirtTemplate",
+  "camera": {
+   "eye": [
+    4.2,
+    3.4,
+    -0.4
+   ],
+   "target": [
+    0,
+    3.0,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--back-g16",
+  "image": "rbxasset://textures/grid16.png",
+  "cls": "Shirt",
+  "prop": "ShirtTemplate",
+  "camera": {
+   "eye": [
+    0,
+    3.4,
+    3.6
+   ],
+   "target": [
+    0,
+    3.2,
+    0
+   ],
+   "fov": 40.0
+  }
+ },
+ {
+  "name": "r15--bare",
+  "image": null,
+  "camera": {
+   "eye": [
+    0,
+    3.4,
+    -3.6
+   ],
+   "target": [
+    0,
+    3.2,
+    0
+   ],
+   "fov": 40.0
+  }
+ }
+]
