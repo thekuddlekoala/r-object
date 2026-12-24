@@ -1,0 +1,8538 @@
+[
+ {
+  "name": "Metal",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Metal"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Foil",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Foil"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "DiamondPlate",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.DiamondPlate"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "CorrodedMetal",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.CorrodedMetal"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "SmoothPlastic",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Plastic",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Plastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Glass",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Glass"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Ice",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Ice"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Marble",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Marble"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Granite",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Granite"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Slate",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Slate"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Concrete",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Concrete"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Brick",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Brick"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Cobblestone",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Cobblestone"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Pebble",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Pebble"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Wood",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Wood"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "WoodPlanks",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.WoodPlanks"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Fabric",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Fabric"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Grass",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Grass"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Sand",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Sand"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Asphalt",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Asphalt"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Basalt",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Basalt"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "CrackedLava",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.CrackedLava"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Glacier",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Glacier"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Ground",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Ground"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "LeafyGrass",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.LeafyGrass"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Limestone",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Limestone"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Mud",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Mud"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Pavement",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Pavement"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Rock",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Rock"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Salt",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Salt"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Sandstone",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Sandstone"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Snow",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Snow"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Cardboard",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Cardboard"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Carpet",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Carpet"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "CeramicTiles",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.CeramicTiles"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "ClayRoofTiles",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.ClayRoofTiles"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Leather",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Leather"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Plaster",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Plaster"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "RoofShingles",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.RoofShingles"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Rubber",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Rubber"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Metal-gray",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Metal"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Metal-big",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Metal"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         12,
+         12,
+         12
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         6.0,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    11.6,
+    12.0,
+    14.4
+   ],
+   "target": [
+    -1.0,
+    7.3999999999999995,
+    0.4000000000000001
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Metal-far",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Metal"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    17.4,
+    10.5,
+    21.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 8.0
+  }
+ },
+ {
+  "name": "Metal-farwide",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Metal"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         9,
+         9,
+         9
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         4.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    34.8,
+    22.5,
+    43.199999999999996
+   ],
+   "target": [
+    -0.75,
+    5.55,
+    0.3
+   ],
+   "fov": 20.0
+  }
+ },
+ {
+  "name": "Metal-small",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Metal"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         1,
+         1,
+         1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    0.9666666666666667,
+    1.0,
+    1.2
+   ],
+   "target": [
+    -0.08333333333333333,
+    0.6166666666666667,
+    0.03333333333333333
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Metal-t9",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Metal"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ],
+    [
+     "ClockTime",
+     9
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Metal-t16.5",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Metal"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ],
+    [
+     "ClockTime",
+     16.5
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Metal-t17.4",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Metal"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ],
+    [
+     "ClockTime",
+     17.4
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "Metal-lamp",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.Metal"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         0.1,
+         0.1,
+         0.1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         1,
+         6,
+         2
+        ]
+       }
+      ],
+      [
+       "Transparency",
+       1
+      ]
+     ],
+     "children": [
+      {
+       "class": "PointLight",
+       "props": [
+        [
+         "Range",
+         30
+        ],
+        [
+         "Brightness",
+         3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ],
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "SmoothPlastic-lamp",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         0.1,
+         0.1,
+         0.1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         1,
+         6,
+         2
+        ]
+       }
+      ],
+      [
+       "Transparency",
+       1
+      ]
+     ],
+     "children": [
+      {
+       "class": "PointLight",
+       "props": [
+        [
+         "Range",
+         30
+        ],
+        [
+         "Brightness",
+         3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ],
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ },
+ {
+  "name": "DiamondPlate-lamp",
+  "context": {
+   "world": [
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Name",
+       "Floor"
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         512,
+         1,
+         512
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         -0.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Shape",
+       {
+        "$e": "PartType.Ball"
+       }
+      ],
+      [
+       "Material",
+       {
+        "$e": "Material.DiamondPlate"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         3,
+         3,
+         3
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         0,
+         1.5,
+         0
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "class": "Part",
+     "props": [
+      [
+       "Material",
+       {
+        "$e": "Material.SmoothPlastic"
+       }
+      ],
+      [
+       "Color",
+       {
+        "$c3": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "Size",
+       {
+        "$v3": [
+         0.1,
+         0.1,
+         0.1
+        ]
+       }
+      ],
+      [
+       "CFrame",
+       {
+        "$cf": [
+         1,
+         6,
+         2
+        ]
+       }
+      ],
+      [
+       "Transparency",
+       1
+      ]
+     ],
+     "children": [
+      {
+       "class": "PointLight",
+       "props": [
+        [
+         "Range",
+         30
+        ],
+        [
+         "Brightness",
+         3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "class": "BloomEffect",
+     "parent": "Lighting",
+     "props": [
+      [
+       "Intensity",
+       0
+      ],
+      [
+       "Size",
+       24
+      ],
+      [
+       "Threshold",
+       2
+      ]
+     ]
+    }
+   ],
+   "lighting": [
+    [
+     "Ambient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "OutdoorAmbient",
+     {
+      "$c3": [
+       0,
+       0,
+       0
+      ]
+     }
+    ],
+    [
+     "EnvironmentDiffuseScale",
+     0
+    ],
+    [
+     "EnvironmentSpecularScale",
+     0
+    ],
+    [
+     "ClockTime",
+     0
+    ],
+    [
+     "Brightness",
+     0
+    ]
+   ]
+  },
+  "camera": {
+   "eye": [
+    2.9,
+    3.0,
+    3.6
+   ],
+   "target": [
+    -0.25,
+    1.8499999999999999,
+    0.10000000000000002
+   ],
+   "fov": 30.0
+  }
+ }
+]
