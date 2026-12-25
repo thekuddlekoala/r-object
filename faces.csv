@@ -1,0 +1,85 @@
+material,face,Studio minus r-object of the mean: luma,orange chroma (Co),green chroma (Cg) of 255
+Grass,top,-0.3,-0.2,-0.4
+Grass,+X side,0.7,-0.4,0.3
+Grass,+Z side,-0.2,-0.6,0.4
+Grass,bottom,-0.2,-0.1,0.4
+Slate,top,0.2,-0.4,1.1
+Slate,+X side,-0.2,-0.2,1.1
+Slate,+Z side,0.1,-0.4,1.1
+Slate,bottom,0.5,-0.3,1.1
+Concrete,top,0.2,-0.8,-0.3
+Concrete,+X side,0.4,-1.1,-0.1
+Concrete,+Z side,0.4,-1.0,-0.1
+Concrete,bottom,0.4,-0.8,-0.3
+Brick,top,0.6,0.1,-0.6
+Brick,+X side,-0.1,-0.1,-0.7
+Brick,+Z side,-0.0,-0.1,-0.7
+Brick,bottom,0.2,-0.0,-0.7
+Sand,top,0.9,0.1,0.5
+Sand,+X side,-0.4,-1.1,0.5
+Sand,+Z side,0.3,-1.1,0.5
+Sand,bottom,0.6,0.2,0.5
+WoodPlanks,top,-0.3,-0.2,1.1
+WoodPlanks,+X side,0.0,-0.1,1.1
+WoodPlanks,+Z side,0.0,-0.1,1.1
+WoodPlanks,bottom,0.0,-0.1,1.0
+Rock,top,0.6,-1.1,0.1
+Rock,+X side,1.9,-0.8,0.2
+Rock,+Z side,1.2,-0.9,0.2
+Rock,bottom,0.2,-1.0,0.2
+Glacier,top,1.2,1.2,-0.9
+Glacier,+X side,-0.1,-0.6,-0.1
+Glacier,+Z side,0.5,0.3,-0.2
+Glacier,bottom,1.5,1.6,-0.7
+Snow,top,0.5,0.1,-0.9
+Snow,+X side,0.1,0.1,-1.0
+Snow,+Z side,0.2,0.1,-1.0
+Snow,bottom,0.4,0.2,-0.9
+Sandstone,top,-0.3,-0.4,0.7
+Sandstone,+X side,0.2,-0.3,-0.9
+Sandstone,+Z side,0.1,-0.6,-0.9
+Sandstone,bottom,0.9,0.1,-0.2
+Mud,top,-2.1,-0.2,0.8
+Mud,+X side,-0.4,-0.0,0.9
+Mud,+Z side,-1.0,0.0,0.8
+Mud,bottom,-1.5,-0.1,0.8
+Basalt,top,0.0,-0.1,-0.2
+Basalt,+X side,0.1,-0.0,-0.2
+Basalt,+Z side,0.1,-0.0,-0.1
+Basalt,bottom,0.1,-0.0,-0.1
+Ground,top,-4.0,-0.6,0.7
+Ground,+X side,-6.1,-1.4,0.6
+Ground,+Z side,-5.6,-1.3,0.5
+Ground,bottom,-5.3,-0.9,0.5
+CrackedLava,top,0.2,0.6,-0.6
+CrackedLava,+X side,0.0,-0.3,-0.1
+CrackedLava,+Z side,-0.1,-0.3,-0.1
+CrackedLava,bottom,-0.5,-0.0,-0.5
+Asphalt,top,-0.1,1.8,1.7
+Asphalt,+X side,1.3,-0.4,1.4
+Asphalt,+Z side,1.1,-0.5,1.5
+Asphalt,bottom,0.7,1.8,1.7
+Cobblestone,top,-0.8,-0.3,-0.3
+Cobblestone,+X side,0.3,-0.4,0.7
+Cobblestone,+Z side,0.5,-0.3,0.8
+Cobblestone,bottom,-0.3,0.0,-0.2
+Ice,top,-0.1,-0.3,-0.1
+Ice,+X side,0.3,0.1,-0.2
+Ice,+Z side,-0.0,-0.3,-0.3
+Ice,bottom,0.1,-0.2,-0.1
+LeafyGrass,top,-0.2,0.1,-0.4
+LeafyGrass,+X side,-1.0,-0.7,-0.1
+LeafyGrass,+Z side,-0.8,-0.7,0.1
+LeafyGrass,bottom,0.0,0.2,-0.4
+Salt,top,0.4,-0.2,-0.3
+Salt,+X side,-1.3,-0.1,-0.5
+Salt,+Z side,-0.2,-0.2,-0.2
+Salt,bottom,0.1,-0.2,-0.3
+Limestone,top,-0.1,0.2,0.4
+Limestone,+X side,0.4,0.2,0.7
+Limestone,+Z side,0.5,0.2,0.7
+Limestone,bottom,0.3,-0.1,0.4
+Pavement,top,-0.5,1.5,2.9
+Pavement,+X side,-0.0,-0.3,0.3
+Pavement,+Z side,-0.2,-0.3,0.3
+Pavement,bottom,-0.7,1.5,2.9
