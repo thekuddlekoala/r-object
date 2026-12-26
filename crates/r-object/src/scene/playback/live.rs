@@ -1596,7 +1596,7 @@ impl LiveState {
 		let mut lens: HashMap<Ref, [usize; 6]> = HashMap::new();
 		{
 			let r = &mut self.resolved;
-			let mut sink = TimelineSink { timelines: &mut r.timelines, raw: Some(&mut r.out_of_world), touched: Some(&mut lens) };
+			let mut sink = TimelineSink { timelines: &mut r.timelines, raw: Some(&mut r.out_of_world), touched: Some(&mut lens), bursts: Default::default() };
 			for action in new_actions {
 				effect_events(action, file, paths, &r.grid, &mut sink, None)?;
 			}
@@ -2012,7 +2012,7 @@ impl LiveState {
 				return Ok(());
 			}
 			let r = &mut self.resolved;
-			let mut sink = TimelineSink { timelines: &mut r.timelines, raw: None, touched: None };
+			let mut sink = TimelineSink { timelines: &mut r.timelines, raw: None, touched: None, bursts: Default::default() };
 			effect_events(action, file, paths, &r.grid, &mut sink, Some(reach))?;
 			let mut state = StateEvents {
 				channels: std::mem::take(&mut r.channels),

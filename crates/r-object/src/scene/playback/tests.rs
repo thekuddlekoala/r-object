@@ -1191,6 +1191,52 @@
 		assert!(Playback { actions: vec![Action { target: "Hit".into(), emit: Some(Emit::Mode("sparkle".into())), ..Default::default() }], ..Default::default() }.resolve(&document).is_err());
 	}
 
+	/// More than a burst's random streams are numbered for is refused, before anything is made of it.
+	#[test]
+	fn emits_past_the_streams_of_a_burst_are_refused() {
+		use crate::scene::build::{ModelBuilder, PartSpec};
+		use rbx_dom_weak::InstanceBuilder;
+		use rbx_dom_weak::types::Attributes;
+
+		const MOST: u32 = 1 << 20;
+		let mut model = ModelBuilder::new("Hit");
+		let core = model.part(&PartSpec { name: "Core".into(), ..PartSpec::default() });
+		for (name, count) in [("Sparks", f64::from(MOST)), ("Flood", 3e9)] {
+			let attributes = Attributes::new().with("EmitCount", Variant::Float64(count)).with("EmitDelay", Variant::Float64(0.1));
+			model.child(core, InstanceBuilder::new("ParticleEmitter").with_name(name).with_property("Enabled", false).with_property("Attributes", attributes));
+		}
+		let document = model.into_document();
+		let emit = |at: f32, name: &str, emit: Emit| Action { at, target: format!("Hit.Core.{name}"), emit: Some(emit), ..Default::default() };
+		let count = |at: f32, count: u32| emit(at, "Sparks", Emit::Count(count));
+		let mode = |name: &str, mode: &str| emit(0.0, name, Emit::Mode(mode.into()));
+		let clear = Action { clear: true, ..count(0.0, MOST) };
+		let playback = |actions: Vec<Action>| Playback { time: 0.5, actions, ..Default::default() };
+		let error = |actions: Vec<Action>| playback(actions).resolve(&document).err().map(|error| error.to_string());
+
+		assert_eq!(error(vec![count(0.0, MOST)]), None);
+		assert_eq!(error(vec![count(0.0, MOST), count(0.25, MOST)]), None, "each frame has its own");
+		assert_eq!(error(vec![count(0.0, MOST), clear]), None, "the first was cleared");
+		assert_eq!(error(vec![mode("Sparks", "attributes"), count(0.0, MOST)]), None, "the attributes' burst comes later");
+		let refused = |actions: Vec<Action>, name: &str, number: &str| {
+			let error = error(actions).expect("refused");
+			assert!(error.contains(&format!("Hit.Core.{name} is to emit {number} particles")) && error.contains("1048576"), "{error}");
+		};
+		refused(vec![count(0.0, MOST + 1)], "Sparks", "1048577");
+		refused(vec![count(0.0, u32::MAX)], "Sparks", "4294967295");
+		refused(vec![count(0.0, MOST), count(0.25, 1), count(0.0, 1)], "Sparks", "1048577");
+		for name in ["attributes", "immediate", "cutscene", "delayed"] {
+			refused(vec![mode("Flood", name)], "Flood", "3000000000");
+		}
+
+		// a live scene's: the actions a later frame brings
+		let mut document = document;
+		let start = Playback { frames: Some(vec![0.0]), ..Default::default() };
+		let (mut live, mut overlay) = LiveState::new_in_place(&start, &mut document, 0.0, true, true).unwrap();
+		overlay.switch_to_file(&mut document);
+		let grown = Playback { frames: Some(vec![0.0, 0.01]), actions: vec![count(0.01, MOST + 1)], ..Default::default() };
+		assert!(live.grow(&grown, &document, &[], &[], &[]).is_err_and(|error| error.to_string().contains("1048577")));
+	}
+
 	#[test]
 	fn emitters_stream_through_their_window() {
 		// the particles drawn at 0.6 s: the window's Rate stream and the bursts (Lifetime 5-10 s)

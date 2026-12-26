@@ -2006,14 +2006,31 @@ type RefKeys = (Ref, &'static str, Vec<(f32, Ref)>);
 
 /// Where an action's effect events go: each effect's timeline, or, for an effect the playback takes out of the world
 /// and back, the timeline before that (`raw`, a live scene's: [`Resolved::out_of_world`]); each one given events is
-/// noted in `touched` with its lists' lengths before ([`Timeline::lens`]).
+/// noted in `touched` with its lists' lengths before ([`Timeline::lens`]). `bursts` counts what these actions emit from an
+/// emitter in one frame ([`MOST_EMITTED`]).
 struct TimelineSink<'m> {
 	timelines: &'m mut std::collections::HashMap<Ref, Timeline>,
 	raw: Option<&'m mut OutOfWorld>,
 	touched: Option<&'m mut std::collections::HashMap<Ref, [usize; 6]>>,
+	bursts: std::collections::HashMap<(Ref, u32), u64>,
 }
 
+/// The most particles a playback may emit from one emitter in one frame. This is r-object's own limit and says nothing of
+/// Roblox's: a burst's particles have 20 bits of the random stream's number, so with more they would share their
+/// streams with the next burst's, and each takes memory as long as the emitter's history is kept.
+const MOST_EMITTED: u64 = 1 << 20;
+
 impl TimelineSink<'_> {
+	/// Counts a burst of `referent`'s, and refuses one past [`MOST_EMITTED`] in its frame
+	fn count(&mut self, document: &Document, referent: Ref, burst: Burst) -> Result<()> {
+		let emitted = self.bursts.entry((referent, burst.at.to_bits())).or_default();
+		*emitted += u64::from(burst.count);
+		if *emitted > MOST_EMITTED {
+			bail!("playback: {} is to emit {emitted} particles in the frame at {} s: r-object takes at most {MOST_EMITTED} from an emitter in one frame", path_of(document, referent), burst.at);
+		}
+		Ok(())
+	}
+
 	fn get(&mut self, referent: Ref) -> Option<&mut Timeline> {
 		let raw = self.raw.as_deref().is_some_and(|raw| raw.contains_key(&referent));
 		let timeline = if raw { self.raw.as_deref_mut().and_then(|map| map.get_mut(&referent)).map(|(timeline, _)| timeline) } else { self.timelines.get_mut(&referent) }?;
@@ -2143,6 +2160,13 @@ fn effect_events(action: &Action, document: &Document, paths: &Paths<'_>, grid: 
 				&& does_offset
 			{
 				timeline.offsets.push((at, offset));
+			}
+			let emitted = timeline.emits.get(emitted_before).copied();
+			if action.clear {
+				sink.bursts.remove(&(referent, at.to_bits()));
+			}
+			if let Some(burst) = emitted {
+				sink.count(document, referent, burst)?;
 			}
 		}
 	}
@@ -3399,7 +3423,7 @@ impl Playback {
 			}
 		}
 		{
-			let mut sink = TimelineSink { timelines: &mut timelines, raw: None, touched: None };
+			let mut sink = TimelineSink { timelines: &mut timelines, raw: None, touched: None, bursts: Default::default() };
 			for action in &self.actions {
 				effect_events(action, document, paths, &grid, &mut sink, None)?;
 			}
