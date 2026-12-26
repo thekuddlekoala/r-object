@@ -120,6 +120,8 @@ r-object video Effect.rbxm \
 
 Properties are strictly type-checked: passing an incompatible value fails the render with an error listing accepted forms. Legacy content string properties and newer `Content` properties alias to the same underlying value (`Image`/`ImageContent`, `Texture`/`TextureContent`, `MeshId`/`MeshContent`, etc.).
 
+Lighting's `ClockTime` and `TimeOfDay` are one time as well: the later write counts, whichever name it uses. A `ClockTime` outside 0 to 24 becomes 0, as in Studio; a `TimeOfDay` goes round (`"26:00:00"` is 2).
+
 Recordings produced by `r-engine` from `.luau` scripts use this exact JSON format (plus recorded frame timestamps); see [scripts.md](scripts.md). A client's recording also keeps its players and what Roblox draws over the game for them, as plain `set` and `parent` actions on roots of its `scene.rbxm`:
 
 - `~Players` (a `Players`): every `Player`, the local one first, with `Character` and `Team` (references), `TeamColor`, `Neutral` and its `leaderstats`; the playback sets `Character`, `Team`, `TeamColor`, `Neutral` and each player's `DisplayName` (at its first frame) on `~Players.<name>`, and parents a player that joins or leaves. `r-object` draws name tags for the local player's character ([render.md](render.md), names over heads) and Roblox's player list with the local player's name and stats.

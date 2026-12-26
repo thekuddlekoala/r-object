@@ -363,13 +363,31 @@ pub enum PostEffect {
 impl Environment {
 	/// Reads a Lighting instance and its children (Sky, Atmosphere, enabled post effects).
 	pub fn from_lighting(dom: &WeakDom, lighting: &Instance) -> Self {
+		let mut environment = Self::from_properties(lighting);
+		for child in lighting.children().iter().filter_map(|&child| dom.get_by_ref(child)) {
+			environment.apply_child(child);
+		}
+		environment
+	}
+
+	/// What a Lighting without the property is drawn with, as the property's value: None for one it holds, for one not read
+	/// here, and for ClockTime, which a file gives as TimeOfDay.
+	pub(super) fn unheld(lighting: &Instance, property: &str) -> Option<rbx_dom_weak::types::Variant> {
+		if lighting.class != "Lighting" || property == "ClockTime" || lighting.properties.contains_key(&rbx_dom_weak::ustr(property)) {
+			return None;
+		}
+		Self::from_properties(lighting).lighting_properties().into_iter().find_map(|(name, value)| (name == property).then_some(value))
+	}
+
+	/// Lighting's own properties, without its children.
+	fn from_properties(lighting: &Instance) -> Self {
 		let fallback = Self::default();
 		// what a Lighting that doesn't hold the property has, where the documentation states it: the property database's
 		// Ambient, GlobalShadows and ShadowSoftness are others (https://create.roblox.com/docs/reference/engine/classes/Lighting)
 		let holds = |name: &str| lighting.properties.contains_key(&rbx_dom_weak::ustr(name));
 		let color = |name: &str, documented: Vec3| if holds(name) { props::color(lighting, name, documented) } else { documented };
 		let number = |name: &str, documented: f32| if holds(name) { props::f32(lighting, name, documented) } else { documented };
-		let mut environment = Self {
+		Self {
 			technology: props::enum_value(lighting, "Technology", fallback.technology),
 			lighting_style: props::enum_value(lighting, "LightingStyle", fallback.lighting_style),
 			prioritize_lighting_quality: props::bool(lighting, "PrioritizeLightingQuality", fallback.prioritize_lighting_quality),
@@ -396,14 +414,7 @@ impl Environment {
 			effects: Vec::new(),
 			clouds: None,
 			viewport: None,
-		};
-		for &child in lighting.children() {
-			let Some(child) = dom.get_by_ref(child) else {
-				continue;
-			};
-			environment.apply_child(child);
 		}
-		environment
 	}
 
 	/// The Lighting properties this environment reads from ([`Environment::from_lighting`] of a
@@ -528,12 +539,23 @@ fn clock_time(lighting: &Instance) -> Option<f32> {
 	if lighting.properties.contains_key(&rbx_dom_weak::ustr("ClockTime")) {
 		return Some(props::f32(lighting, "ClockTime", 14.0));
 	}
-	let text = props::string(lighting, "TimeOfDay")?;
-	let mut parts = text.split(':').map(|part| part.trim().parse::<f32>().unwrap_or(0.0));
-	let hours = parts.next()?;
-	let minutes = parts.next().unwrap_or(0.0);
-	let seconds = parts.next().unwrap_or(0.0);
-	Some(hours + minutes / 60.0 + seconds / 3600.0)
+	Some(time_of_day(&props::string(lighting, "TimeOfDay")?).unwrap_or(0.0))
+}
+
+/// The ClockTime a `TimeOfDay` gives, as Studio (0.751) reads it: whole hours, minutes and seconds, the last ones left out or
+/// not, brought into the day ("26:00:00" is 2, "-1:00:00" 23). None for text it refuses.
+pub(super) fn time_of_day(text: &str) -> Option<f32> {
+	let parts: Result<Vec<i32>, _> = text.split(['-', ':', ',', '.']).filter(|part| !part.is_empty()).map(str::parse).collect();
+	let parts = parts.ok().filter(|parts| !parts.is_empty())?;
+	let part = |index: usize| parts.get(index).map_or(0, |&part| i64::from(part));
+	let (mut hours, mut minutes, mut seconds) = (part(0), part(1), part(2));
+	let time = hours * 3600 + minutes * 60 + seconds;
+	let time = if text.starts_with('-') { -time } else { time };
+	if !(0..86_400).contains(&time) {
+		let time = time.rem_euclid(86_400);
+		(hours, minutes, seconds) = (time / 3600, time / 60 % 60, time % 60);
+	}
+	Some(hours as f32 + minutes as f32 / 60.0 + seconds as f32 / 3600.0)
 }
 
 fn read_sky(sky: &Instance) -> Sky {

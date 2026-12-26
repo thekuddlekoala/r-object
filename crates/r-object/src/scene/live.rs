@@ -3243,6 +3243,47 @@ mod tests {
 		}
 	}
 
+	/// A stream's Lighting as the same playback drawn at once has it, under either name of its time and for what the file
+	/// leaves out, with the moves before the window forgotten.
+	#[test]
+	fn a_live_time_of_day_is_the_one_drawn_at_once() {
+		let bytes = model(vec![InstanceBuilder::new("Lighting").with_property("TimeOfDay", "14:00:00")]);
+		let parents = [String::new()];
+		let actions = [
+			serde_json::json!({"at": 0.125, "target": "Lighting", "set": {"TimeOfDay": {"add": 2}, "Ambient": {"add": 0.25}}}),
+			serde_json::json!({"at": 0.25, "target": "Lighting", "set": {"TimeOfDay": "18:30:00"}}),
+			serde_json::json!({"at": 0.375, "target": "Lighting", "set": {"ClockTime": 7, "GlobalShadows": {"initial": true}}}),
+			serde_json::json!({"at": 0.5, "target": "Lighting", "set": {"TimeOfDay": "26:00:00"}}),
+			serde_json::json!({"at": 0.625, "target": "Lighting", "set": {"ClockTime": {"add": 1}}}),
+			serde_json::json!({"at": 0.75, "target": "Lighting", "set": {"ClockTime": 24}}),
+			serde_json::json!({"at": 0.875, "target": "Lighting", "set": {"ClockTime": {"initial": true}, "Ambient": {"initial": true}}}),
+		];
+		for mode in [super::Mode::Kept, super::Mode::Anew] {
+			let mut live = Live::new().without_screen().with_mode(mode);
+			for (i, time) in [14.0, 16.0, 18.5, 7.0, 2.0, 3.0, 0.0, 14.0].into_iter().enumerate() {
+				let at = i as f32 * 0.125;
+				let playback = serde_json::to_vec(&serde_json::json!({"frames": [at], "actions": actions.get(i.wrapping_sub(1)).into_iter().collect::<Vec<_>>()})).unwrap();
+				live.push(LiveFrame { scene: (i == 0).then_some(bytes.as_slice()), parents: if i == 0 { &parents } else { &[] }, playback: &playback, ..Default::default() }).unwrap();
+				let mut document = crate::scene::load::read_bytes(&bytes).unwrap();
+				let whole: crate::scene::Playback = serde_json::from_value(serde_json::json!({"frames": (0..=i).map(|i| i as f32 * 0.125).collect::<Vec<_>>(), "actions": &actions[..i]})).unwrap();
+				let undo = whole.resolve_at(&document, at).unwrap().apply_state(&mut document).unwrap();
+				let whole = crate::scene::extract::environment(&document).unwrap();
+				undo.restore(&mut document);
+				assert_eq!(whole.clock_time, time, "at {at}");
+				assert_eq!(live.frame().unwrap().environment, whole, "at {at}");
+				live.forget_before_all(at);
+			}
+			for (set, message) in [(r#"{"ClockTime":"noon"}"#, "ClockTime: \"noon\" is not a number"), (r#"{"TimeOfDay":true}"#, "TimeOfDay: true is not text")] {
+				let mut live = Live::new().without_screen().with_mode(mode);
+				live.push(LiveFrame { scene: Some(&bytes), parents: &parents, playback: br#"{"frames":[0]}"#, ..Default::default() }).unwrap();
+				live.frame().unwrap();
+				let playback = format!(r#"{{"frames":[0.02],"actions":[{{"at":0.02,"target":"Lighting","set":{set}}}]}}"#);
+				let error = live.push(LiveFrame { playback: playback.as_bytes(), ..Default::default() }).and_then(|_| live.frame().map(|_| ())).unwrap_err();
+				assert!(format!("{error:#}").ends_with(message), "{error:#}");
+			}
+		}
+	}
+
 	fn ray_phase(live: &mut Live, playback: &[u8]) -> Option<f32> {
 		live.push(LiveFrame { playback, ..Default::default() }).unwrap();
 		live.frame().unwrap().beams.first().map(|beam| beam.texture_offset)
