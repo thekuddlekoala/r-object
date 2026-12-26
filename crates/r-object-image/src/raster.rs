@@ -2,6 +2,8 @@
 
 use std::io::Cursor;
 
+use image::ImageDecoder;
+
 use crate::{Container, Image, ImageError, PixelFormat, layout, pixel};
 
 fn image_format(container: Container) -> Option<image::ImageFormat> {
@@ -16,6 +18,12 @@ fn image_format(container: Container) -> Option<image::ImageFormat> {
 	})
 }
 
+/// Texels a byte of a JPEG holds at most: every 8x8 block takes a bit or more, and with the components' sampling
+/// as uneven as it can be a block covers two 8x8 squares of the image.
+const JPEG_TEXELS_A_BYTE: u64 = 1024;
+
+/// An image whose header claims a size past the limits, or a JPEG one its file can't hold (its decoder reports no
+/// missing texels), is refused before its texels are allocated.
 pub(crate) fn decode(bytes: &[u8], container: Container) -> Result<Image, ImageError> {
 	let Some(format) = image_format(container) else {
 		return Err(ImageError::Unrecognised);
@@ -25,12 +33,18 @@ pub(crate) fn decode(bytes: &[u8], container: Container) -> Result<Image, ImageE
 	limits.max_image_width = Some(layout::MAX_DIMENSION);
 	limits.max_image_height = Some(layout::MAX_DIMENSION);
 	limits.max_alloc = Some(layout::MAX_TEXELS * 4);
-	reader.limits(limits);
+	reader.limits(limits.clone());
 
-	let decoded = reader.decode().map_err(|e| map_error(container, e))?;
-	let source_alpha = decoded.color().has_alpha();
-	let (width, height) = (decoded.width(), decoded.height());
+	// As ImageReader::decode, with the size checked in between
+	let mut decoder = reader.into_decoder().map_err(|e| map_error(container, e))?;
+	limits.reserve(decoder.total_bytes()).and_then(|()| decoder.set_limits(limits)).map_err(|e| map_error(container, e))?;
+	let (width, height) = decoder.dimensions();
 	layout::check_dimensions(container, width, height, 1, 1)?;
+	if container == Container::Jpeg && u64::from(width) * u64::from(height) > bytes.len() as u64 * JPEG_TEXELS_A_BYTE {
+		return Err(ImageError::Corrupt { container, detail: format!("{} bytes can't hold {width}x{height} texels", bytes.len()) });
+	}
+	let decoded = image::DynamicImage::from_decoder(decoder).map_err(|e| map_error(container, e))?;
+	let source_alpha = decoded.color().has_alpha();
 	// Moves the buffer when the image already is RGBA8
 	let rgba = decoded.into_rgba8().into_raw();
 	let has_alpha = source_alpha && pixel::any_transparent_rgba8(&rgba);
@@ -202,6 +216,44 @@ mod tests {
 			writer.write_image_data(data).unwrap();
 		}
 		out
+	}
+
+	/// A JPEG of `width` x `height` whose texels are `texel` of their place, claiming a size of `claimed`.
+	fn jpeg(width: u32, height: u32, quality: u8, claimed: (u16, u16), texel: impl Fn(u32, u32) -> [u8; 3]) -> Vec<u8> {
+		let texels: Vec<u8> = (0..height).flat_map(|y| (0..width).map(move |x| (x, y))).flat_map(|(x, y)| texel(x, y)).collect();
+		let mut out = Vec::new();
+		image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, quality).encode(&texels, width, height, image::ExtendedColorType::Rgb8).unwrap();
+		// the frame header: marker, length, bits a sample, height, width
+		let frame = out.windows(2).position(|marker| marker == [0xff, 0xc0]).expect("a baseline frame");
+		out[frame + 5..frame + 7].copy_from_slice(&claimed.1.to_be_bytes());
+		out[frame + 7..frame + 9].copy_from_slice(&claimed.0.to_be_bytes());
+		out
+	}
+
+	/// An image is refused by the size its header claims before its texels are read, and a JPEG by one that its
+	/// file can't hold. The smallest JPEG there is of a size, one colour, and one cut in half are still read.
+	#[test]
+	fn a_claimed_size_is_checked_before_the_texels() {
+		let noise = |x: u32, y: u32| [(x * 37 + y * 91) as u8, (x * y) as u8, (x ^ y) as u8];
+		// Without its texels: a PNG's rows would be missed only after the size
+		let rows = png(1, 1, png::ColorType::Rgb, png::BitDepth::Eight, &[1, 2, 3], None, None);
+		let mut large = rows.clone();
+		large[16..20].copy_from_slice(&35_000u32.to_be_bytes());
+		large[20..24].copy_from_slice(&35_000u32.to_be_bytes());
+		let mut crc = flate2::Crc::new();
+		crc.update(&large[12..29]);
+		large[29..33].copy_from_slice(&crc.sum().to_be_bytes());
+		let error = |bytes: &[u8]| crate::decode(bytes).unwrap_err().to_string();
+		assert_eq!(error(&large), "unsupported Png image: too large: 1225000000 texels");
+
+		let lying = jpeg(64, 64, 75, (4096, 4096), noise);
+		assert_eq!(error(&lying), format!("corrupt Jpeg image: {} bytes can't hold 4096x4096 texels", lying.len()));
+		assert_eq!(error(&jpeg(64, 64, 75, (35_000, 35_000), noise)), "unsupported Jpeg image: too large: 1225000000 texels");
+
+		let plain = jpeg(2048, 1024, 1, (2048, 1024), |_, _| [128; 3]);
+		assert!(crate::decode(&plain).is_ok(), "{} bytes", plain.len());
+		let whole = jpeg(256, 256, 75, (256, 256), noise);
+		assert_eq!(crate::decode(&whole[..whole.len() / 2]).unwrap().height, 256);
 	}
 
 	/// png_rows gives the texels decode gives, row by row, and the same transparency: gray, gray and
