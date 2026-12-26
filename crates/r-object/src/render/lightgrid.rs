@@ -2023,7 +2023,8 @@ fn place(fillers: impl Iterator<Item = (Vec3A, Vec3A)> + Clone, light_box: Optio
 			}
 		}
 		let layers = |from: f32, to: f32| ((to - from) / VOXEL) as usize;
-		let dims = [layers(low.x, high.x), layers(low.y, high.y), layers(low.z, high.z)];
+		// (at least a voxel along each axis: from about 3e8 studs on a float cannot hold the few voxels of a small part)
+		let dims = [layers(low.x, high.x), layers(low.y, high.y), layers(low.z, high.z)].map(|voxels| voxels.max(1));
 		return Some(Place { origin: low, dims, sky_layers: layers(low.y, top.max(low.y)).min(dims[1]), sun_apart });
 	}
 	let (mut min, mut max) = around(Vec3::splat(f32::NEG_INFINITY), Vec3::splat(f32::INFINITY))?;
@@ -3959,6 +3960,28 @@ pub(super) mod tests {
 		let grid = build(&Scene { parts: vec![Arc::new(roof), Arc::new(parked)], ..Default::default() }).unwrap();
 		assert!(grid.dims.iter().all(|&n| n >= 1), "{:?}", grid.dims);
 		assert_eq!(grid.values.len(), grid.dims.iter().product::<usize>());
+	}
+
+	/// The same in a view's box, from 3e8 studs on: a part of 4 studs left the grid no voxel along the axis it lies far out on.
+	#[test]
+	fn a_part_far_off_leaves_the_grid_in_a_views_box_a_voxel_at_least() {
+		let chunk = Vec3::new(128.0, 64.0, 128.0);
+		for far in [3.0e8f32, 1.0e9, 1.0e10, 1.0e12] {
+			for axis in [Vec3::X, Vec3::Y, Vec3::Z, Vec3::NEG_X, Vec3::NEG_Y, Vec3::NEG_Z] {
+				let middle = axis * far;
+				let scene = Scene { parts: vec![Arc::new(block(middle - 2.0, middle + 2.0))], ..Default::default() };
+				let light_box = LightBox::at((middle / chunk).floor() * chunk, (middle / chunk).floor() * chunk);
+				for sun in [None, Some(Vec3::new(0.3, 0.9, 0.3).normalize())] {
+					// (none at all where the box's own span is lost too)
+					let Some(grid) = build_in(&scene, None, false, sun, Some(light_box)) else {
+						assert!(far > 5.0e9, "{middle}");
+						continue;
+					};
+					assert!(grid.dims.iter().all(|&n| n >= 1), "{middle}: {:?}", grid.dims);
+					assert_eq!(grid.values.len(), grid.dims.iter().product::<usize>());
+				}
+			}
+		}
 	}
 
 	#[test]
