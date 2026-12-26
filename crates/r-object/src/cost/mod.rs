@@ -719,7 +719,6 @@ fn glass_draws_twice(technology: u32, quality: u32) -> bool {
 	}
 }
 
-/// The Humanoid model a part belongs to: the nearest ancestor Model holding a Humanoid.
 /// The Bones under a part (not those under parts inside it): each takes a bone of its FastCluster.
 fn bones_under(document: &Document, referent: rbx_dom_weak::types::Ref) -> u32 {
 	let Some(instance) = document.dom.get_by_ref(referent) else { return 0 };
@@ -737,15 +736,33 @@ fn cluster_number(chunk: u16) -> String {
 	if chunk == 0 { String::new() } else { format!(" (cluster {})", chunk + 1) }
 }
 
-fn character_of(document: &Document, part: rbx_dom_weak::types::Ref) -> Option<rbx_dom_weak::types::Ref> {
-	let mut current = document.dom.get_by_ref(part)?.parent();
-	while let Some(instance) = document.dom.get_by_ref(current) {
-		if props::is_a(instance, "Model") && instance.children().iter().any(|child| document.dom.get_by_ref(*child).is_some_and(|child| child.class == "Humanoid")) {
-			return Some(current);
+/// The Humanoid models parts belong to, by instance: the nearest Model at or above it that holds a Humanoid. Each instance's
+/// children are looked through once, however many parts are under it: a map can keep 170,000 parts in
+/// one Model, and the Workspace is a Model too.
+#[derive(Default)]
+struct HumanoidModels(HashMap<rbx_dom_weak::types::Ref, Option<rbx_dom_weak::types::Ref>>);
+
+impl HumanoidModels {
+	/// The Humanoid model a part belongs to: the nearest ancestor Model holding a Humanoid.
+	fn of(&mut self, document: &Document, part: rbx_dom_weak::types::Ref) -> Option<rbx_dom_weak::types::Ref> {
+		let mut current = document.dom.get_by_ref(part)?.parent();
+		let mut passed = Vec::new();
+		let mut model = None;
+		while let Some(instance) = document.dom.get_by_ref(current) {
+			if let Some(&known) = self.0.get(&current) {
+				model = known;
+				break;
+			}
+			passed.push(current);
+			if props::is_a(instance, "Model") && instance.children().iter().any(|child| document.dom.get_by_ref(*child).is_some_and(|child| child.class == "Humanoid")) {
+				model = Some(current);
+				break;
+			}
+			current = instance.parent();
 		}
-		current = instance.parent();
+		self.0.extend(passed.into_iter().map(|referent| (referent, model)));
+		model
 	}
-	None
 }
 
 /// What one GUI quad draws with: Roblox starts a new draw where the texture changes.
@@ -1079,6 +1096,7 @@ impl Analysis {
 		let mut not_occluders = Vec::new();
 		let mut warnings: Vec<String> = meshes.missing.iter().map(|missing| format!("mesh not loaded (its triangles count 0): {missing}")).collect();
 		let mut characters: Vec<String> = Vec::new();
+		let mut humanoid_models = HumanoidModels::default();
 		let mut character_index: HashMap<rbx_dom_weak::types::Ref, u32> = HashMap::new();
 		let mut cells = Cells::default();
 		// each model or cell's clusters so far: (number of the last, bones in it)
@@ -1097,7 +1115,7 @@ impl Analysis {
 			let (drawn_at, drawn_size) = drawn_block(part, &meshes);
 			let bounds = world_box(&drawn_at, drawn_size);
 			let center = Vec3::from(part.cframe.translation);
-			let cluster = match part.referent.and_then(|referent| character_of(document, referent)) {
+			let cluster = match part.referent.and_then(|referent| humanoid_models.of(document, referent)) {
 				Some(model) => {
 					let next = characters.len() as u32;
 					let id = *character_index.entry(model).or_insert_with(|| {
@@ -1320,7 +1338,7 @@ impl Analysis {
 				let base = label.map(|label| labels.names[label as usize].clone()).unwrap_or_else(|| geometry_label(part));
 				let label = labels.of(format!("Highlight {} · {base}{}", number + 1, cell.map_or(String::new(), |cell| format!(" · cell {cell}"))));
 				let (drawn_at, drawn_size) = drawn_block(part, &meshes);
-				let covered = part.skeleton.is_none() && part.referent.is_some_and(|referent| character_of(document, referent).is_none());
+				let covered = part.skeleton.is_none() && part.referent.is_some_and(|referent| humanoid_models.of(document, referent).is_none());
 				items.push(Item {
 					kind: Kind::Highlight,
 					pass: Pass::Opaque,
@@ -2862,6 +2880,35 @@ mod tests {
 		// the world's blocks, and the character's (the same blocks, its own cluster)
 		assert_eq!(opaque(&view).draws, 2);
 		assert_eq!(view.visible.characters, 1);
+	}
+
+	/// Whose character a part is, with each instance above the parts looked through once: a world of 1,000 parts has as many
+	/// to look at as one of ten.
+	#[test]
+	fn a_models_humanoid_is_looked_for_once_however_many_parts_it_holds() {
+		let mut model = ModelBuilder::new("World");
+		let loose = grid(&mut model, 1000, |_| PartSpec::default());
+		let npc = model.child(model.model, InstanceBuilder::new("Model").with_name("Npc"));
+		model.child(npc, InstanceBuilder::new("Humanoid"));
+		let tool = model.child(npc, InstanceBuilder::new("Model").with_name("Tool"));
+		// (one that holds a Humanoid of its own, inside the other)
+		let rider = model.child(tool, InstanceBuilder::new("Model").with_name("Rider"));
+		model.child(rider, InstanceBuilder::new("Humanoid"));
+		let mut under = |holder: Ref| {
+			let part = model.part(&PartSpec::default());
+			model.dom.transfer_within(part, holder);
+			part
+		};
+		let held = [(under(npc), Some(npc)), (under(tool), Some(npc)), (under(rider), Some(rider)), (under(npc), Some(npc))];
+		let on_part = (under(held[1].0), Some(npc));
+		let world = model.model;
+		let document = model.into_document();
+		let mut models = HumanoidModels::default();
+		for (part, expected) in loose.into_iter().map(|part| (part, None)).chain(held).chain([on_part]) {
+			assert_eq!(models.of(&document, part), expected);
+		}
+		let above_world = std::iter::successors(document.dom.get_by_ref(world), |instance| document.dom.get_by_ref(instance.parent())).count();
+		assert_eq!(models.0.len(), above_world + 4, "the world and what is above it, the three models and the part that holds one");
 	}
 
 	/// The view a client's of 1920 x 1080 has from the origin along -Z.
