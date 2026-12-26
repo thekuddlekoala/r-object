@@ -626,9 +626,9 @@ impl Resolved<'_> {
 			let spawned = timeline.spawn_time(start, at);
 			let (cframe, velocity, birth_poses) = sample_birth(at);
 			let size = size_at(at);
-			for index in 0..count * emitter.emit_count.unwrap_or(1) {
+			for index in 0..super::made_of_burst(count, emitter.emit_count) {
 				let index_in = worked.bursts;
-				births.insert(index_in, Birth { at, born: pt, spawned, cframe, velocity, stream: (1 << 40) + ((ordinal + burst as u64) << 20) + index as u64, index: worked.bursts_before[burst] + index as u64, size, follow: None });
+				births.insert(index_in, Birth { at, born: pt, spawned, cframe, velocity, stream: (1 << 40) + ((ordinal + burst as u64) << 20) + index, index: worked.bursts_before[burst] + index, size, follow: None });
 				frames.insert(index_in, at);
 				if let Some(p) = birth_poses {
 					poses.insert(index_in, p);
