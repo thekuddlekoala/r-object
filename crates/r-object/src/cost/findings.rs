@@ -278,24 +278,11 @@ fn unseen(inputs: &Inputs) -> Vec<Finding> {
 		};
 		groups.entry(key).or_default().push(referent);
 	}
+	let unseen = seen.iter().filter(|(_, shown)| !**shown).map(|(&referent, _)| referent);
+	let under = under_roots(groups.values().flatten().copied(), unseen, |referent| inputs.ids.info(referent).map(|info| info.0).unwrap_or_else(Ref::none));
 	let mut found = Vec::new();
 	for (key, roots) in groups {
-		let mut parts: HashSet<Ref> = HashSet::new();
-		for &root in &roots {
-			for (&referent, &shown) in &seen {
-				if shown {
-					continue;
-				}
-				let mut current = referent;
-				while !current.is_none() {
-					if current == root {
-						parts.insert(referent);
-						break;
-					}
-					current = inputs.ids.info(current).map(|info| info.0).unwrap_or_else(Ref::none);
-				}
-			}
-		}
+		let parts: HashSet<Ref> = roots.iter().flat_map(|root| under[root].iter().copied()).collect();
 		let (saving, why) = inputs.saving_of(&parts);
 		let mut targets: Vec<String> = roots.iter().map(|referent| inputs.id(*referent)).collect();
 		targets.sort();
@@ -315,6 +302,22 @@ fn unseen(inputs: &Inputs) -> Vec<Finding> {
 		});
 	}
 	found
+}
+
+/// The `parts` at or under each of `roots`. Each part's ancestors are walked once, however many roots there are: a map can
+/// have thousands of both.
+fn under_roots(roots: impl Iterator<Item = Ref>, parts: impl Iterator<Item = Ref>, parent: impl Fn(Ref) -> Ref) -> HashMap<Ref, Vec<Ref>> {
+	let mut under: HashMap<Ref, Vec<Ref>> = roots.map(|root| (root, Vec::new())).collect();
+	for part in parts {
+		let mut current = part;
+		while !current.is_none() {
+			if let Some(parts) = under.get_mut(&current) {
+				parts.push(part);
+			}
+			current = parent(current);
+		}
+	}
+	under
 }
 
 /// See-through parts (Transparency above 0, or a SurfaceAppearance with alpha) by the blended fill
@@ -840,4 +843,36 @@ fn shadows(inputs: &Inputs) -> Vec<Finding> {
 			.into(),
 		),
 	}]
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	/// The unseen parts of a map are found from each part up: with every part a root of its own, a walk of them all for each
+	/// root would take a thousand times the steps.
+	#[test]
+	fn parts_are_found_under_their_roots_in_one_walk() {
+		const LOOSE: usize = 1000;
+		let new = |count: usize| -> Vec<Ref> { (0..count).map(|_| Ref::new()).collect() };
+		let (workspace, model, folder) = (Ref::new(), Ref::new(), Ref::new());
+		let (loose, held, elsewhere) = (new(LOOSE), new(3), Ref::new());
+		let mut parents: HashMap<Ref, Ref> = [(model, workspace), (folder, model), (elsewhere, workspace)].into_iter().collect();
+		parents.extend(loose.iter().map(|&part| (part, workspace)));
+		// (one of the model's own, one in its folder, one under that)
+		parents.extend([(held[0], model), (held[1], folder), (held[2], held[1])]);
+
+		let steps = std::cell::Cell::new(0);
+		let parent = |referent: Ref| {
+			steps.set(steps.get() + 1);
+			parents.get(&referent).copied().unwrap_or_else(Ref::none)
+		};
+		let roots = loose.iter().copied().chain([model]);
+		let under = under_roots(roots, loose.iter().chain(&held).copied().chain([elsewhere]), parent);
+		assert_eq!(under.len(), LOOSE + 1);
+		assert!(loose.iter().all(|part| under[part] == [*part]));
+		assert_eq!(under[&model], held);
+		// each loose part and the workspace above it, the model's three (3, 4 and 5 deep) and the one under no root
+		assert_eq!(steps.get(), 2 * LOOSE + 3 + 4 + 5 + 2);
+	}
 }
