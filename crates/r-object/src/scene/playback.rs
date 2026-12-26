@@ -40,6 +40,12 @@ const FRAME_SLACK: f32 = 1e-4;
 
 /// One unit in the last decimal place of a recorded event or key time.
 const KEY_SLACK: f32 = 1e-5;
+/// A playback without recorded frames lists its frames up to the end of the minute after the moment drawn, no further for a
+/// later event: a clip resolves it again once a minute then.
+const MINUTE: f32 = 60.0;
+/// The latest moment drawn without recorded frames and the longest prewarm, in seconds (ten days): the frames before a moment
+/// are all listed.
+const LONGEST: f32 = 864_000.0;
 
 /// How far a Rate emitter's count must pass a whole particle before it emits one. A Roblox client
 /// emits a particle once its count is past a whole one, not on reaching it: on the sim's exact
@@ -640,6 +646,13 @@ pub fn frame_times(frames: Option<&[f32]>, end: f32, prewarm: f32) -> Vec<f32> {
 		None => times.extend((0..=(end.max(0.0) * FRAME_RATE + 1e-3).floor() as usize).map(|index| index as f32 / FRAME_RATE)),
 	}
 	times
+}
+
+/// The last time a moment at `time` lists frames up to: an event after the moment drawn waits for a frame too, so the
+/// frames go on to `events_latest`, but without `recorded` ones not past the next minute's end.
+fn grid_end(events_latest: Option<f32>, recorded: bool, time: f32) -> f32 {
+	let ahead = if recorded { f32::INFINITY } else { ((time / MINUTE).floor() + 2.0) * MINUTE };
+	events_latest.map_or(time, |latest| time.max(latest.min(ahead)))
 }
 
 /// The time an event happens: the first frame at or after it (events between frames wait for the
@@ -2305,8 +2318,6 @@ struct Settings {
 
 impl Settings {
 	fn of(playback: &Playback) -> Self {
-		let ats = playback.actions.iter().map(|action| action.at).chain(playback.tweens.iter().map(|tween| tween.at));
-		let events_latest = ats.map(|at| at + 10.0).reduce(f32::max);
 		Self {
 			prewarm: playback.prewarm,
 			viewer: playback.viewer.clone(),
@@ -2314,16 +2325,13 @@ impl Settings {
 			device: playback.device.clone(),
 			frames: playback.frames.clone(),
 			events: !playback.actions.is_empty() || !playback.tweens.is_empty(),
-			events_latest,
+			events_latest: playback.events_latest(),
 		}
 	}
 
 	/// [`Playback::latest`]
 	fn latest(&self, time: f32) -> f32 {
-		match self.events_latest {
-			Some(latest) => time.max(latest),
-			None => time,
-		}
+		grid_end(self.events_latest, self.frames.is_some(), time)
 	}
 }
 
@@ -2350,7 +2358,7 @@ pub struct Resolved<'a> {
 	time: f32,
 	/// Every frame up to `latest`: the times events wait for
 	grid: Vec<f32>,
-	/// The last time `grid` covers: ten seconds past the last event, or the moment drawn after that
+	/// The last time `grid` covers ([`grid_end`])
 	latest: f32,
 	tracks: Vec<Track>,
 	/// The tracks each of the playback's motions made, in its order (a live scene adds keys to them: [`live`])
@@ -2917,10 +2925,14 @@ impl Playback {
 		self.resolve_at(document, self.time)
 	}
 
-	/// The last time a moment at `time` waits for frames up to: events up to some time after the
-	/// moment drawn wait for frames too.
+	/// The latest of its actions' and tweens' moments, ten seconds on; None without any.
+	fn events_latest(&self) -> Option<f32> {
+		self.actions.iter().map(|action| action.at).chain(self.tweens.iter().map(|tween| tween.at)).map(|at| at + 10.0).reduce(f32::max)
+	}
+
+	/// [`grid_end`]
 	fn latest(&self, time: f32) -> f32 {
-		self.actions.iter().map(|action| action.at).chain(self.tweens.iter().map(|tween| tween.at)).map(|at| at + 10.0).fold(time, f32::max)
+		grid_end(self.events_latest(), self.frames.is_some(), time)
 	}
 
 	/// Natural end of the playback in seconds (for `r-object cost --duration auto`): the latest action
@@ -3353,6 +3365,12 @@ impl Playback {
 
 	/// [`Playback::resolve_owned`] finding the targets with `paths`.
 	fn resolve_with(&self, document: &Document, time: f32, paths: &Paths<'_>) -> Result<Resolved<'static>> {
+		let listed = if self.frames.is_none() { time } else { 0.0 };
+		for (name, seconds) in [("time", listed), ("prewarm", self.prewarm)] {
+			if seconds > LONGEST {
+				bail!("playback: a {name} of {seconds} s is past the ten days a playback can run");
+			}
+		}
 		let latest = self.latest(time);
 		let grid = frame_times(self.frames.as_deref(), latest, self.prewarm);
 		let mut tracks = Vec::new();
@@ -4008,8 +4026,9 @@ impl Resolved<'_> {
 		steps
 	}
 
-	/// The playback's frames, to ten seconds past its last event.
-	pub(super) fn frames_to_come(&self) -> &[f32] {
+	/// The playback's frames, as far as it lists them ([`grid_end`]).
+	#[doc(hidden)]
+	pub fn frames_to_come(&self) -> &[f32] {
 		&self.grid
 	}
 
