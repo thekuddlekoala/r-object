@@ -53,3 +53,52 @@
 			assert_eq!(without_comments(body(SHADOW_BLUR)), without_comments(body(POINT_SHADOW_MOMENTS)), "{name}");
 		}
 	}
+
+	/// The terrain's water has entries of its own (`fs_water`, `fs_water_opaque`), and no other entry reaches any of its functions, so no
+	/// other surface's shader grows by it: the calls followed from every entry of both modules, as naga reads them.
+	#[test]
+	fn shared_entries_leave_the_water_out() {
+		use std::collections::BTreeSet;
+		use wgpu::naga::{Block, Function, Handle, Module, Statement};
+
+		fn calls(block: &Block, found: &mut Vec<Handle<Function>>) {
+			for statement in block {
+				match statement {
+					Statement::Call { function, .. } => found.push(*function),
+					Statement::Block(block) => calls(block, found),
+					Statement::If { accept, reject, .. } => [accept, reject].into_iter().for_each(|block| calls(block, found)),
+					Statement::Switch { cases, .. } => cases.iter().for_each(|case| calls(&case.body, found)),
+					Statement::Loop { body, continuing, .. } => [body, continuing].into_iter().for_each(|block| calls(block, found)),
+					_ => {}
+				}
+			}
+		}
+		let reached = |module: &Module, entry: &Function| {
+			let (mut names, mut seen, mut left) = (BTreeSet::new(), BTreeSet::new(), Vec::new());
+			calls(&entry.body, &mut left);
+			while let Some(function) = left.pop() {
+				if seen.insert(function) {
+					names.extend(module.functions[function].name.clone());
+					calls(&module.functions[function].body, &mut left);
+				}
+			}
+			names
+		};
+		let of_water = |name: &String| name.starts_with("water_") || name == "shade_water";
+		for (name, binding) in [("mesh", include_str!("../../../shaders/mesh_bound.wgsl")), ("mesh bindless", include_str!("../../../shaders/mesh_bindless.wgsl"))] {
+			let source = [COMMON, SHADOW, LIGHTS, binding, include_str!("../../../shaders/mesh.wgsl"), VOXEL_READ].join("\n");
+			let module = wgpu::naga::front::wgsl::parse_str(&source).unwrap_or_else(|error| panic!("{name}: {}", error.emit_to_string(&source)));
+			assert!(module.entry_points.len() > 20, "{name}: {} entries", module.entry_points.len());
+			for entry in &module.entry_points {
+				let water: Vec<String> = reached(&module, &entry.function).into_iter().filter(of_water).collect();
+				if ["fs_water", "fs_water_opaque"].contains(&entry.name.as_str()) {
+					assert!(["shade_water", "water_ripple"].iter().all(|function| water.iter().any(|name| name == function)), "{name}, {}: {water:?}", entry.name);
+				} else {
+					assert!(water.is_empty(), "{name}: {} reaches {water:?}", entry.name);
+				}
+			}
+			for own in ["fs_water", "fs_water_opaque"] {
+				assert!(module.entry_points.iter().any(|entry| entry.name == own), "{name} has no {own}");
+			}
+		}
+	}

@@ -47,12 +47,6 @@ var<private> glass_sky_diffuse: vec3<f32>;
 var<private> glass_specular: vec3<f32>;
 var<private> glass_reflected: vec3<f32>;
 var<private> glass_mirror: vec3<f32>;
-var<private> water_body: vec3<f32>;
-var<private> water_share: f32;
-var<private> water_sky: vec3<f32>;
-var<private> water_glint: vec3<f32>;
-// the ripple's lean along the picture's right and up, as its maps hold it
-var<private> water_lean: vec2<f32>;
 
 // what of the open sky's specular the grid's share takes from 0 (lg-terms: 0.13 under a roof; Studio's own reading
 // under the roof changed between capture sessions, lg-sky)
@@ -1358,10 +1352,6 @@ fn shade_surface(input: VertexOutput, front_facing: bool, occluded: bool, is_dec
 		}
 		return forcefield(surface.albedo, instance.params.w, alpha, abs(dot(normalize(input.world_normal), view)), depth_gap(input.clip), band);
 	}
-	if (shading == SHADING_WATER) {
-		shade_water(input, surface.albedo, n, instance.params.z);
-		return vec4<f32>(water_light(1.0, vec3<f32>(0.0)), alpha);
-	}
 	if (shading == SHADING_JOINT) {
 		// a Hinge's or Motor's pin and disc: their colour as shown times their light by vertex (`joint_light`)
 		let shown = sqrt(surface.albedo) * input.light_or_ao_position;
@@ -1581,7 +1571,9 @@ fn shade_surface(input: VertexOutput, front_facing: bool, occluded: bool, is_dec
 	return vec4<f32>(color, alpha);
 }
 
-// The terrain's water, from Studio 0.751 (flat pools under one light at a time, without waves). Its colour, WaterColor squared,
+// The terrain's water is drawn by entries of its own, `fs_water` and `fs_water_opaque`: no other entry reaches any of it, so no other
+// surface's shader carries it (render::pipelines, shared_entries_leave_the_water_out).
+// From Studio 0.751 (flat pools under one light at a time, without waves). Its colour, WaterColor squared,
 // takes the sun's light whatever the angle it comes from, about as a surface facing it: grey water shows 131 of 255 at Brightness 2
 // at 12:00, 15:00 and 16:30, where a plate of its colour shows 142, 101 and 63. The ambient and the sky's light reach it as any
 // surface. What is behind it shows by WaterTransparency in linear light (`water_opacity`). Of the two, WaterReflectance times a share gives way to the
@@ -1636,30 +1628,69 @@ fn water_ripple(instance: u32, at: vec2<f32>, dx: vec2<f32>, dy: vec2<f32>) -> v
 	return lean;
 }
 
-fn shade_water(input: VertexOutput, albedo: vec3<f32>, n: vec3<f32>, reflectance: f32) {
+// The glint's lobe at WATER_GLINT_ROUGHNESS r: GGX of width r² (Walter et al. 2007) under Smith's masking in Schlick's form with
+// k = (r + 1)² / 8 (Karis, "Real Shading in Unreal Engine 4", 2013)
+fn water_lobe(n_dot_h: f32, n_dot_l: f32, n_dot_v: f32) -> f32 {
+	let r = WATER_GLINT_ROUGHNESS;
+	let k = (r + 1.0) * (r + 1.0) / 8.0;
+	return distribution_ggx(n_dot_h, r * r) * 0.25 / ((n_dot_l * (1.0 - k) + k) * (n_dot_v * (1.0 - k) + k));
+}
+
+// Where a point of the water lies in its maps' plane: the ground's, or a side's of the water (own there)
+struct WaterPlane {
+	// the surface's normal, towards the camera
+	n: vec3<f32>,
+	at: vec2<f32>,
+	// the directions the maps' lean counts along
+	right: vec3<f32>,
+	up: vec3<f32>,
+}
+fn water_plane(input: VertexOutput, front_facing: bool) -> WaterPlane {
+	var plane: WaterPlane;
+	plane.n = normalize(input.world_normal);
+	if (!front_facing) {
+		plane.n = -plane.n;
+	}
+	let facing = abs(plane.n);
+	let level = facing.y >= max(facing.x, facing.z);
+	let across = facing.x > facing.z;
+	plane.at = select(select(input.world_position.xy, input.world_position.zy, across), input.world_position.xz, level);
+	plane.right = select(select(vec3<f32>(-1.0, 0.0, 0.0), vec3<f32>(0.0, 0.0, -1.0), across), vec3<f32>(-1.0, 0.0, 0.0), level);
+	plane.up = select(vec3<f32>(0.0, 1.0, 0.0), vec3<f32>(0.0, 0.0, 1.0), level);
+	return plane;
+}
+
+struct Water {
+	// its own colour, lit
+	body: vec3<f32>,
+	// the sky it reflects, and the share of the light that gives way to it
+	sky: vec3<f32>,
+	share: f32,
+	glint: vec3<f32>,
+	// the ripple's lean along the picture's right and up, as its maps hold it
+	lean: vec2<f32>,
+}
+
+// `dx`, `dy`: how the place in the maps, in tiles, changes from pixel to pixel
+fn shade_water(input: VertexOutput, plane: WaterPlane, dx: vec2<f32>, dy: vec2<f32>) -> Water {
+	let instance = instances[input.instance];
+	let n = plane.n;
+	// (WaterColor is in the vertices, a colour of the part's own in the instance)
+	let albedo = select(instance.color.rgb, input.color.rgb * input.color.rgb, (instance.flags.y & TEX_VERTEX_COLOR) != 0u);
+	var water: Water;
 	let v = normalize(frame.camera_position.xyz - input.world_position);
 	let reach = light_grid_sky(input.world_position, n);
 	let shadow = sun_shade(input.world_position, n) * cloud_sun(input.world_position);
 	let ambient = flat_ambient_light(reach) + light_grid_sky_light(n, sky_light(frame, n), reach.x) * frame.environment.x;
-	water_body = albedo * (WATER_AMBIENT * ambient + WATER_SUN / PI * frame.sun_color.rgb * shadow);
-	// the maps' plane: the ground's, or a side's of the water (own there)
-	let facing = abs(n);
-	let level = facing.y >= max(facing.x, facing.z);
-	let across = facing.x > facing.z;
-	let at = select(select(input.world_position.xy, input.world_position.zy, across), input.world_position.xz, level);
-	let right = select(select(vec3<f32>(-1.0, 0.0, 0.0), vec3<f32>(0.0, 0.0, -1.0), across), vec3<f32>(-1.0, 0.0, 0.0), level);
-	let up = select(vec3<f32>(0.0, 1.0, 0.0), vec3<f32>(0.0, 0.0, 1.0), level);
-	let dx = dpdx(at) / WATER_TILE;
-	let dy = dpdy(at) / WATER_TILE;
-	water_lean = vec2<f32>(0.0);
-	if (instances[input.instance].tiling.y > 0.0) {
-		water_lean = water_ripple(input.instance, at, dx, dy);
+	water.body = albedo * (WATER_AMBIENT * ambient + WATER_SUN / PI * frame.sun_color.rgb * shadow);
+	if (instance.tiling.y > 0.0) {
+		water.lean = water_ripple(input.instance, plane.at, dx, dy);
 	}
-	let lean = water_lean.x * right + water_lean.y * up;
-	let straight = sqrt(max(1.0 - dot(water_lean, water_lean), 0.0)) * n;
+	let lean = water.lean.x * plane.right + water.lean.y * plane.up;
+	let straight = sqrt(max(1.0 - dot(water.lean, water.lean), 0.0)) * n;
 	let mirror = normalize(straight + WATER_MIRROR * lean);
-	water_share = reflectance * clamp(WATER_GRAZING.x - WATER_GRAZING.y * abs(dot(mirror, v)), WATER_REFLECTED, 1.0);
-	water_sky = textureSampleLevel(environment_map, linear_sampler, reflect(-v, mirror), 0.0).rgb;
+	water.share = instance.params.z * clamp(WATER_GRAZING.x - WATER_GRAZING.y * abs(dot(mirror, v)), WATER_REFLECTED, 1.0);
+	water.sky = textureSampleLevel(environment_map, linear_sampler, reflect(-v, mirror), 0.0).rgb;
 	let glossy = normalize(straight + lean);
 	let l = frame.sun_direction.xyz;
 	let h = normalize(l + v);
@@ -1667,7 +1698,8 @@ fn shade_water(input: VertexOutput, albedo: vec3<f32>, n: vec3<f32>, reflectance
 	let fresnel = F0_WATER + (1.0 - F0_WATER) * schlick_rise(saturate(dot(v, h)));
 	// (none on water left smooth: the ripples break it up in Studio, where it would be one bright spot)
 	let near = saturate(1.0 - (frame.view_proj * vec4<f32>(input.world_position, 1.0)).w / max(frame.quality_shading.z, 1e-3));
-	water_glint = instances[input.instance].tiling.y * near * WATER_GLINT * fresnel * n_dot_l * direct_lobe(saturate(dot(glossy, h)), n_dot_l, max(dot(glossy, v), 1e-3), WATER_GLINT_ROUGHNESS) * shadow * frame.sun_color.rgb;
+	water.glint = instance.tiling.y * near * WATER_GLINT * fresnel * n_dot_l * water_lobe(saturate(dot(glossy, h)), n_dot_l, max(dot(glossy, v), 1e-3)) * shadow * frame.sun_color.rgb;
+	return water;
 }
 const F0_WATER: f32 = 0.04;
 
@@ -1688,9 +1720,41 @@ fn water_opacity(opacity: f32, position: vec4<f32>, seen: vec2<i32>) -> f32 {
 	return saturate(opacity + WATER_DEPTH_LOSS * under + saturate((own - WATER_CLOSES.x) / (WATER_CLOSES.y - WATER_CLOSES.x)));
 }
 
-// `shade_water`'s water at `opacity` over the light behind it
-fn water_light(opacity: f32, behind: vec3<f32>) -> vec3<f32> {
-	return mix(mix(behind, water_body, opacity), water_sky, water_share) + water_glint;
+// The water at `opacity` over the light behind it
+fn water_light(water: Water, opacity: f32, behind: vec3<f32>) -> vec3<f32> {
+	return mix(mix(behind, water.body, opacity), water.sky, water.share) + water.glint;
+}
+
+// Water that shows what is behind it, in the see-through pass over the copy of the opaque scene as Glass is
+@fragment
+fn fs_water(input: VertexOutput, @builtin(front_facing) front_facing: bool) -> @location(0) vec4<f32> {
+	let plane = water_plane(input, front_facing);
+	let dx = dpdx(plane.at) / WATER_TILE;
+	let dy = dpdy(plane.at) / WATER_TILE;
+	let water = shade_water(input, plane, dx, dy);
+	// what the ripple bends into view, held at the picture's edge; nothing nearer than the water, and nothing at all where Glass
+	// bends nothing either (frame.counts.w bit 3, below quality level 16: recorded at every level from 1 to 21, Studio's ripples bend
+	// from 16 on, and at 15 what little shows through the water stands straight)
+	let extent = vec2<f32>(textureDimensions(scene_color));
+	var at = clamp(input.clip.xy + WATER_BEND * extent * vec2<f32>(-water.lean.x, water.lean.y), vec2<f32>(0.5), extent - 0.5);
+	if ((frame.counts.w & 4u) != 0u || textureLoad(scene_depth, vec2<i32>(at), 0) > input.clip.z) {
+		at = input.clip.xy;
+	}
+	let through = textureSampleLevel(scene_color, linear_sampler, at / extent, 0.0);
+	let opacity = water_opacity(instances[input.instance].color.a, input.clip, vec2<i32>(at));
+	let shown = fade(input, vec4<f32>(water_light(water, opacity, through.rgb * through.rgb), 1.0));
+	return vec4<f32>(sqrt(max(shown.rgb, vec3<f32>(0.0))), max(through.a, opacity));
+}
+
+// Water at a WaterTransparency of 0, in the opaque pass: nothing behind it is read
+@fragment
+fn fs_water_opaque(input: VertexOutput, @builtin(front_facing) front_facing: bool) -> @location(0) vec4<f32> {
+	let plane = water_plane(input, front_facing);
+	let dx = dpdx(plane.at) / WATER_TILE;
+	let dy = dpdy(plane.at) / WATER_TILE;
+	let water = shade_water(input, plane, dx, dy);
+	let shown = fade(input, vec4<f32>(water_light(water, 1.0, vec3<f32>(0.0)), 1.0));
+	return vec4<f32>(sqrt(max(shown.rgb, vec3<f32>(0.0))), 1.0);
 }
 
 // Whether the alpha of a part's colour map (not overlaid, nor a TintMask's) is its coverage: not a built-in pack's, nor
@@ -2149,19 +2213,6 @@ fn fs_glass(input: VertexOutput, @builtin(front_facing) front_facing: bool) -> @
 	// shading the surface leaves its normal, reflection and glint (glass_normal and the rest)
 	// (unfogged: the finished colour takes the fog below)
 	let surface = shade_surface(input, front_facing, false, false);
-	if (instance.flags.x == SHADING_WATER) {
-		// what the ripple bends into view, held at the picture's edge; nothing nearer than the water, and nothing at all where Glass
-		// bends nothing either (frame.counts.w bit 3, below quality level 16: Studio's ripples bend at 18 and 21 and not at 1 and 10)
-		let extent = vec2<f32>(textureDimensions(scene_color));
-		var at = clamp(input.clip.xy + WATER_BEND * extent * vec2<f32>(-water_lean.x, water_lean.y), vec2<f32>(0.5), extent - 0.5);
-		if ((frame.counts.w & 4u) != 0u || textureLoad(scene_depth, vec2<i32>(at), 0) > input.clip.z) {
-			at = input.clip.xy;
-		}
-		let through = textureSampleLevel(scene_color, linear_sampler, at / extent, 0.0);
-		let opacity = water_opacity(instance.color.a, input.clip, vec2<i32>(at));
-		let shown = fade(input, vec4<f32>(water_light(opacity, through.rgb * through.rgb), 1.0));
-		return vec4<f32>(sqrt(max(shown.rgb, vec3<f32>(0.0))), max(through.a, opacity));
-	}
 	// the view's axis: the w row of the view-projection
 	let forward = normalize(vec3<f32>(frame.view_proj[0].w, frame.view_proj[1].w, frame.view_proj[2].w));
 	let past = max(t - 1.0, 0.0);
@@ -2384,6 +2435,7 @@ fn record_surface(input: VertexOutput, is_decal: bool) {
 	let instance = instances[input.instance];
 	let flags = instance.flags.y;
 	if (instance.flags.x == SHADING_WATER) {
+		// (the ripples' maps, which `water_ripple` reads)
 		let dx = dpdx(input.world_position.xz) / WATER_TILE;
 		let dy = dpdy(input.world_position.xz) / WATER_TILE;
 		record_level(mat_id(input.instance, MAT_COLOR), mat_size(input.instance, MAT_COLOR), dx, dy, false);

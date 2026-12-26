@@ -44,6 +44,34 @@
 		assert!(renderer.pipelines.is_made(Key::Transparent(samples, false)) || renderer.pipelines.is_made(Key::Transparent(samples, true)), "{:?}", renderer.pipelines.made_keys());
 		assert!(made() > count);
 	}
+	/// Water draws with entries of its own: at a WaterTransparency of 0 with the opaque parts, and only past it with the copy of the
+	/// opaque scene that Glass reads.
+	#[test]
+	fn water_draws_with_its_own_pipelines() {
+		use crate::scene::terrain::{Cell, VOXELS, Voxels};
+		use rbx_dom_weak::{InstanceBuilder, WeakDom, types::Variant};
+
+		let state = FixtureState::new("water-pipelines");
+		let gpu = Arc::new(Gpu::new().expect("a GPU (or the software adapter)"));
+		let renderer = Renderer::new(gpu, r_object_assets::Assets::new(r_object_assets::AssetConfig { offline: true, ..r_object_assets::AssetConfig::new(state.path()) })).expect("a renderer");
+		let mut voxels = Voxels::default();
+		for (x, z) in (-4..4).flat_map(|x| (-4..4).map(move |z| (x, z))) {
+			voxels.set(glam::IVec3::new(x, 0, z), Cell { slot: 0, solid: 0, liquid: 255 });
+		}
+		let views = [ViewRequest { width: 320, height: 180, camera: CameraSpec::LookAt { eye: [0.0, 30.0, 12.0], target: [0.0; 3], fov: 70.0 }, ..Default::default() }];
+		let samples = view_samples(&views[0], renderer.two_samples);
+		let made = |transparency: f32| {
+			let mut dom = WeakDom::new(InstanceBuilder::new("DataModel"));
+			let root = dom.root_ref();
+			let workspace = dom.insert(root, InstanceBuilder::new("Workspace"));
+			dom.insert(workspace, InstanceBuilder::new("Terrain").with_property(VOXELS, Variant::BinaryString(voxels.encode().into())).with_property("WaterTransparency", transparency));
+			renderer.render(&crate::scene::extract::extract(&crate::scene::load::Document::new(dom)), &views).unwrap();
+			[Key::WaterOpaque(samples, false), Key::Water(samples, false), Key::Opaque(samples, false), Key::Glass(samples, false)].map(|key| renderer.pipelines.is_made(key))
+		};
+		assert_eq!(made(0.0), [true, false, false, false], "a WaterTransparency of 0");
+		assert_eq!(made(0.5), [true, true, false, false], "a WaterTransparency of 0.5");
+	}
+
 	/// Renderers on one device draw with the same pipelines, kept in the device as a value of any type: a second
 	/// renderer makes none, and once the last one is gone the next makes them all again.
 	#[test]

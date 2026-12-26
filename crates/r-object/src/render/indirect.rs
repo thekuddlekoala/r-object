@@ -1122,7 +1122,8 @@ impl IndirectScene {
 		let build_fresh = |draw: &DrawItem, caster: &DrawItem| -> Option<CachedDraw> {
 			let slice = megabuffer.get(&draw.mesh);
 			let (index_count, first_index, base_vertex) = match slice {
-				Some(s) if draw.runs.is_none() => s.draw_args(&draw.indices),
+				// (the opaque buckets draw with `fs_opaque`; opaque water, with an entry of its own, goes with the fallbacks)
+				Some(s) if draw.runs.is_none() && (draw.transparent || !draw.water) => s.draw_args(&draw.indices),
 				_ => (0, 0, 0),
 			};
 			let (caster_index_count, caster_first_index, caster_base_vertex) = match slice {

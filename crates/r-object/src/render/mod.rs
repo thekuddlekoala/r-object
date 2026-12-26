@@ -6268,6 +6268,7 @@ impl Renderer {
 					forcefield: false,
 					write_depth: false,
 					glass: false,
+					water: false,
 					with_glass: false,
 					// (the layout adds the part's first draw)
 					decal_order: (0, decal.z_index, decal_index as u32),
@@ -6560,6 +6561,7 @@ impl Renderer {
 				write_depth: !forcefield && opacity >= 1.0 && flags & TEX_ALPHA_TRANSPARENCY != 0 && !part.shadow_only,
 				// (the terrain's water too: it mixes with what is behind it in linear light, which it reads as Glass does)
 				glass: matches!(params.shading, materials::SHADING_GLASS | materials::SHADING_WATER) && opacity < 1.0 && !part.shadow_only,
+				water: params.shading == materials::SHADING_WATER,
 				with_glass: part.material == materials::GLASS && params.shading != materials::SHADING_GLASS && opacity < 1.0 && !part.shadow_only && on_top.is_none(),
 				decal_order: (0, 0, 0),
 				highlight_only: highlight_only || part.shadow_only,
@@ -6650,6 +6652,7 @@ impl Renderer {
 					forcefield: false,
 					write_depth: false,
 					glass: false,
+					water: false,
 					with_glass: false,
 					decal_order: (0, 0, 0),
 					highlight_only: false,
@@ -9101,7 +9104,11 @@ impl Renderer {
 				_ => None,
 			});
 			for draw in parts.clone().rev().filter(|draw| draw.with_glass).chain(parts.filter(|draw| draw.glass)) {
-				pass.set_pipeline(self.pipelines.get(if draw.glass { Key::Glass(samples, draw.double_sided) } else { Key::Transparent(samples, draw.double_sided) }));
+				pass.set_pipeline(self.pipelines.get(match (draw.glass, draw.water) {
+					(true, true) => Key::Water(samples, draw.double_sided),
+					(true, false) => Key::Glass(samples, draw.double_sided),
+					_ => Key::Transparent(samples, draw.double_sided),
+				}));
 				pass.set_bind_group(1, groups.of(&draw.material), &[]);
 				pass.set_vertex_buffer(0, draw.mesh.vertex_buffer.slice(..));
 				pass.set_index_buffer(draw.mesh.index_buffer.slice(..), wgpu::IndexFormat::Uint32);
@@ -9331,6 +9338,18 @@ impl Renderer {
 				occlusion_query_set: None,
 			});
 			let mesh_time = profile.start(&mut pass, "main meshes");
+			// opaque parts of one side in their order, the terrain's water among them with its own entry
+			let draw_opaque = |pass: &mut wgpu::RenderPass, draws: &mut dyn Iterator<Item = &DrawItem>, double_sided: bool| {
+				let mut draws = draws.peekable();
+				while let Some(water) = draws.peek().map(|draw| draw.water) {
+					pass.set_pipeline(self.pipelines.get(if water { Key::WaterOpaque(samples, double_sided) } else { Key::Opaque(samples, double_sided) }));
+					let mut runs = runs::Runs::new(1);
+					while let Some(draw) = draws.next_if(|draw| draw.water == water) {
+						runs.draw(pass, &draw.mesh.vertex_buffer, &draw.mesh.index_buffer, draw.indices.clone(), draw.instance, Some(groups.of(&draw.material)));
+					}
+					runs.finish(pass);
+				}
+			};
 			pass.set_bind_group(0, opaque_group.as_ref().unwrap_or(&frame_group), &[]);
 			if let Some((synced, mega_vb, mega_ib, _, bindless_bg, _)) = &gpu_driven {
 				let stride_bytes = synced.bucket_stride as u64 * indirect::INDIRECT_INDEXED_STRIDE;
@@ -9358,12 +9377,7 @@ impl Renderer {
 							continue;
 						}
 						rebound_fallback = true;
-						pass.set_pipeline(self.pipelines.get(Key::Opaque(samples, double_sided)));
-						let mut runs = runs::Runs::new(1);
-						for draw in sided {
-							runs.draw(&mut pass, &draw.mesh.vertex_buffer, &draw.mesh.index_buffer, draw.indices.clone(), draw.instance, Some(groups.of(&draw.material)));
-						}
-						runs.finish(&mut pass);
+						draw_opaque(&mut pass, &mut sided, double_sided);
 					}
 				}
 				if coverage && synced.side.has_coverage {
@@ -9423,24 +9437,14 @@ impl Renderer {
 							.filter(|draw| !draw.transparent && !draw.decal && draw.double_sided == double_sided && !draw.simple_opaque)
 							.peekable();
 						if full.peek().is_some() {
-							pass.set_pipeline(self.pipelines.get(Key::Opaque(samples, double_sided)));
-							let mut runs = runs::Runs::new(1);
-							for draw in full {
-								runs.draw(&mut pass, &draw.mesh.vertex_buffer, &draw.mesh.index_buffer, draw.indices.clone(), draw.instance, Some(groups.of(&draw.material)));
-							}
-							runs.finish(&mut pass);
+							draw_opaque(&mut pass, &mut full, double_sided);
 						}
 					} else {
 						let mut sided = visible_draws.iter().copied().filter(|draw| !draw.transparent && !draw.decal && draw.double_sided == double_sided).peekable();
 						if sided.peek().is_none() {
 							continue;
 						}
-						pass.set_pipeline(self.pipelines.get(Key::Opaque(samples, double_sided)));
-						let mut runs = runs::Runs::new(1);
-						for draw in sided {
-							runs.draw(&mut pass, &draw.mesh.vertex_buffer, &draw.mesh.index_buffer, draw.indices.clone(), draw.instance, Some(groups.of(&draw.material)));
-						}
-						runs.finish(&mut pass);
+						draw_opaque(&mut pass, &mut sided, double_sided);
 					}
 				}
 				// a SurfaceAppearance in AlphaMode Transparency on a part at Transparency 0 covers its texels'
