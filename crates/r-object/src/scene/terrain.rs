@@ -453,8 +453,19 @@ pub struct ChunkMesh {
 	/// The slots of `solid`'s triangles (the cell each lies on: [`surface`])
 	faces: Vec<u8>,
 	water: Triangles,
+	/// The water as its last two shapes ([`water_part`]): a playback extracts its scene at rest and draws it at the frame's time
+	waved: Mutex<Vec<(u64, Shape)>>,
 	grass: Vec<Blade>,
 }
+
+/// A mesh about its own middle: where that lies, how large it is, and the mesh
+#[derive(Clone)]
+struct Shape {
+	centre: Vec3,
+	size: Vec3,
+	mesh: Arc<Triangles>,
+}
+const WAVED_KEPT: usize = 2;
 
 /// The last few terrains meshed: playback extracts a scene again and again with the same voxels
 static MESHED: Mutex<Vec<(u64, Arc<Vec<ChunkMesh>>)>> = Mutex::new(Vec::new());
@@ -600,12 +611,23 @@ pub fn water_part(path: &str, referent: Ref, mesh: &ChunkMesh, look: &Look, (pha
 		return None;
 	}
 	let Water { color, transparency, reflectance, wave_size, .. } = look.water;
-	let mut moved = waves(&mesh.water, wave_size, phase);
-	moved.colors.fill([color[0], color[1], color[2], 255]);
 	let key = hash_of((mesh.key, "water", color, wave_size.to_bits(), phase.to_bits()));
+	// (made again only when the waves have moved, their size or the colour changed: the ripples move over the same mesh)
+	let shape = {
+		let mut waved = mesh.waved.lock().unwrap();
+		if let Some(at) = waved.iter().position(|(kept, _)| *kept == key) {
+			waved[..=at].rotate_right(1);
+		} else {
+			let mut moved = waves(&mesh.water, wave_size, phase);
+			moved.colors.fill([color[0], color[1], color[2], 255]);
+			waved.truncate(WAVED_KEPT - 1);
+			waved.insert(0, (key, shape(moved, None)));
+		}
+		waved[0].1.clone()
+	};
 	// (a part at Transparency 1 is not drawn: clear water still reflects, and hides what is far)
 	let transparency = transparency.min(CLEAR_WATER);
-	part(&format!("{path}{WATER_SUFFIX}"), referent, &moved, key, None, transparency, reflectance, false, false).map(|part| Part { material: WATER, ripples: Some(ripples), ..part })
+	Some(Part { material: WATER, ripples: Some(ripples), ..shaped(&format!("{path}{WATER_SUFFIX}"), referent, shape, key, transparency, reflectance, false, false) })
 }
 
 #[doc(hidden)]
@@ -725,10 +747,12 @@ fn undress(triangles: &Triangles, faces: &[u8], dresses: &[Option<Dress>]) -> (T
 /// A drawn part holding one mesh, its positions in world studs; with `tile` its middle is a whole number of tiles from the world's
 #[allow(clippy::too_many_arguments)]
 fn part(path: &str, referent: Ref, triangles: &Triangles, key: u64, tile: Option<f32>, transparency: f32, reflectance: f32, cast_shadow: bool, double_sided: bool) -> Option<Part> {
-	if triangles.indices.is_empty() {
-		return None;
-	}
-	let (low, high) = triangles.positions.iter().fold((Vec3::splat(f32::INFINITY), Vec3::splat(f32::NEG_INFINITY)), |(low, high), &p| (low.min(Vec3::from(p)), high.max(Vec3::from(p))));
+	(!triangles.indices.is_empty()).then(|| shaped(path, referent, shape(triangles.clone(), tile), key, transparency, reflectance, cast_shadow, double_sided))
+}
+
+/// `mesh`, in world studs, about its middle, with `tile` a whole number of tiles from the world's
+fn shape(mut mesh: Triangles, tile: Option<f32>) -> Shape {
+	let (low, high) = mesh.positions.iter().fold((Vec3::splat(f32::INFINITY), Vec3::splat(f32::NEG_INFINITY)), |(low, high), &p| (low.min(Vec3::from(p)), high.max(Vec3::from(p))));
 	let middle = (low + high) * 0.5;
 	let (centre, size) = match tile.filter(|tile| *tile > 0.0) {
 		Some(tile) => {
@@ -737,17 +761,20 @@ fn part(path: &str, referent: Ref, triangles: &Triangles, key: u64, tile: Option
 		}
 		None => (middle, high - low),
 	};
-	let size = size.max(Vec3::splat(0.01));
-	let mut local = triangles.clone();
-	for position in &mut local.positions {
+	for position in &mut mesh.positions {
 		*position = (Vec3::from(*position) - centre).to_array();
 	}
-	Some(Part {
+	Shape { centre, size: size.max(Vec3::splat(0.01)), mesh: Arc::new(mesh) }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn shaped(path: &str, referent: Ref, Shape { centre, size, mesh }: Shape, key: u64, transparency: f32, reflectance: f32, cast_shadow: bool, double_sided: bool) -> Part {
+	Part {
 		path: path.to_string(),
 		class: "Terrain".into(),
 		cframe: Affine3A::from_translation(centre),
 		size,
-		geometry: Geometry::Collision { mesh: Arc::new(local), key, initial_size: size },
+		geometry: Geometry::Collision { mesh, key, initial_size: size },
 		color: Vec3::ONE,
 		material: SMOOTH_PLASTIC,
 		own_material: None,
@@ -771,7 +798,7 @@ fn part(path: &str, referent: Ref, triangles: &Triangles, key: u64, tile: Option
 		seed: key,
 		collision: None,
 		referent: Some(referent),
-	})
+	}
 }
 
 /// The samples one chunk is meshed from: its cells and one more on every side
@@ -968,7 +995,7 @@ pub fn mesh_chunk(voxels: &Voxels, look: &Look, chunk: IVec3) -> Option<ChunkMes
 	let grass = if look.decoration { grass(&solid, &faces, look) } else { Vec::new() };
 	let bits = |samples: &[f32]| samples.iter().map(|sample| sample.to_bits()).collect::<Vec<u32>>();
 	let key = hash_of((chunk.to_array(), bits(&field.solid), bits(&field.liquid), &field.slot, look.ground()));
-	Some(ChunkMesh { key, solid, faces, water, grass })
+	Some(ChunkMesh { key, solid, faces, water, waved: Mutex::default(), grass })
 }
 
 /// Grass blades take the same slot as the face they grow on, even where several materials share its vertices.

@@ -347,6 +347,37 @@ fn ripples_run_through_their_loop_with_wave_speed() {
 	}
 }
 
+/// The water's mesh is made again only when the waves have moved, their size or the colour changed: at every other step of the
+/// ripples, and always at a WaterWaveSize of 0, it is the one of the moment before.
+#[test]
+fn ripples_move_over_the_same_mesh() {
+	let water = |scene: &mut Scene, time: f32| {
+		advance(scene, time);
+		scene.parts.iter().filter(|part| part.path.ends_with(WATER_SUFFIX)).map(|part| {
+			let Geometry::Collision { mesh, .. } = &part.geometry else { panic!("{:?}", part.geometry) };
+			(std::sync::Arc::as_ptr(mesh), part.ripples.unwrap())
+		}).unzip::<_, _, Vec<_>, Vec<_>>()
+	};
+	// (a colour no other test has: scenes of one terrain share its chunks)
+	let color = |blue: f32| ("WaterColor", Color3::new(0.3, 0.7, blue).into());
+	let mut flat = drawn(&pool(), vec![color(0.1), ("WaterWaveSize", 0.0f32.into())]);
+	let (meshes, ripples) = water(&mut flat, 0.0);
+	assert!(meshes.len() > 1, "a pool of one chunk");
+	for frame in 1..30 {
+		let (now, moved) = water(&mut flat, frame as f32 / 30.0);
+		assert_eq!(now, meshes, "frame {frame}");
+		assert_ne!(moved, ripples, "frame {frame}");
+	}
+	// (at the default waves a step is 0.051 s, one of the ripples 0.0104 s)
+	let mut waves = drawn(&pool(), vec![color(0.2)]);
+	let (at_rest, _) = water(&mut waves, 0.0);
+	assert_eq!(water(&mut waves, 0.02).0, at_rest, "before the waves' first step");
+	let (moved, _) = water(&mut waves, 0.03);
+	assert!(moved.iter().zip(&at_rest).all(|(now, then)| now != then), "the waves' first step");
+	assert_eq!(water(&mut waves, 0.0).0, at_rest, "at rest again, as each frame's scene is extracted");
+	assert_eq!(water(&mut waves, 0.04).0, moved);
+}
+
 /// G:terrain "By default, terrain water ripples, oscillates, and shimmers with a subtle motion."; "Materials affect both the shape
 /// and appearance of terrain in the world; for example, animated grass renders only on the Grass material and the Water material
 /// ripples" (the grass: decoration_grows_grass_on_grass_only): the water moves and the rock about it does not.

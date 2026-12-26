@@ -854,7 +854,7 @@ impl LiveGpuCache {
 }
 
 /// Applies an O(1) in-place transform, tiled-`Texture` offset, and/or in-bucket transparency patch
-/// directly on `part_arc` via `Arc::make_mut` (zero heap allocations when uniquely owned).
+/// (or the water's ripples between two maps) directly on `part_arc` via `Arc::make_mut` (zero heap allocations when uniquely owned).
 /// Preserves `PreparedPart::id` when only decal tiling changed (so `KeptShadows` does not invalidate
 /// static shadow maps) unless one of those decals casts, and bumps `PreparedPart::id` whenever `cframe` changed.
 #[allow(clippy::too_many_arguments)]
@@ -932,6 +932,15 @@ pub fn patch_part_transform_in_place(
 		}
 	}
 
+	if tiling_changed && let Some(at) = part.ripples {
+		// (as Renderer::part_material: .y is 0 where the maps could not be read, and the water smooth)
+		for (local_i, inst) in prev.instances.iter_mut().enumerate().filter(|(_, inst)| inst.tiling[1] > 0.0) {
+			inst.tiling[0] = at.fract();
+			let global_i = first_inst + local_i;
+			instances[global_i].tiling = inst.tiling;
+			gpu_scene.dirty_instances.mark(global_i);
+		}
+	}
 	if tiling_changed {
 		// (the part's decals' instances in their order, each tiled one drawn tiled: can_fast_patch_tiling)
 		let decal_insts = prev.instances.iter_mut().enumerate().filter(|(_, inst)| inst.flags[1] & TEX_DECAL != 0);

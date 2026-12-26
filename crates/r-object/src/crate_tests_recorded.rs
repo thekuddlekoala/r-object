@@ -68,6 +68,10 @@ pub mod render {
         #[cfg(test)]
         pub use r_object_render::render::kept_shadows::in_render;
     }
+    pub mod live_gpu {
+        #[cfg(test)]
+        pub(crate) use r_object_scene::render::live_gpu::in_scene::{PartDiff, classify_part_diff};
+    }
     pub mod lightgrid {
         #[cfg(test)]
         pub use r_object_light::render::lightgrid::*;

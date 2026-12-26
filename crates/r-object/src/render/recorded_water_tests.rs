@@ -10,7 +10,8 @@ use rbx_dom_weak::{InstanceBuilder, WeakDom};
 use super::camera::CameraSpec;
 use super::documented_tests::Studio;
 use super::recorded_scenes::{Shot, Verdict};
-use super::{Background, ViewRequest};
+use super::live_gpu::{PartDiff, classify_part_diff};
+use super::{Background, ClipKept, ViewRequest};
 use crate::scene::{Environment, Scene};
 use crate::scene::extract::extract;
 use crate::scene::load::Document;
@@ -134,9 +135,12 @@ fn pool(studio: &Studio, color: [f32; 3], transparency: f32, reflectance: f32, e
 
 /// The scene's 200 x 200 pixels from `height` studs over the water, at a graphics quality level
 fn from_above(studio: &Studio, scene: &Scene, height: f32, quality: Option<u32>) -> Vec<[u8; 4]> {
-	let request = ViewRequest { width: 200, height: 200, camera: CameraSpec::LookAt { eye: [0.0, height, 0.02], target: [0.0; 3], fov: 2.0 * (70.0 * 10f32.to_radians().tan() / height).atan().to_degrees() }, background: Background::Color([0.0; 3]), bloom: false, quality, ..Default::default() };
-	let (images, _) = studio.renderer.render(scene, std::slice::from_ref(&request)).unwrap();
+	let (images, _) = studio.renderer.render(scene, &[above(height, quality)]).unwrap();
 	images[0].rgba.as_chunks::<4>().0.to_vec()
+}
+
+fn above(height: f32, quality: Option<u32>) -> ViewRequest {
+	ViewRequest { width: 200, height: 200, camera: CameraSpec::LookAt { eye: [0.0, height, 0.02], target: [0.0; 3], fov: 2.0 * (70.0 * 10f32.to_radians().tan() / height).atan().to_degrees() }, background: Background::Color([0.0; 3]), bloom: false, quality, ..Default::default() }
 }
 
 fn plate(position: Vec3, color: Color3) -> InstanceBuilder {
@@ -275,4 +279,35 @@ fn glints_reach_as_far_as_the_quality_level_lights_per_pixel() {
 		assert!((shown - faded).abs() <= 1, "level {quality}, PrioritizeLightingQuality {prioritize}: {shown}, not {faded}");
 	}
 	assert!(glint(21, true, 10.0) > 30, "too dark to tell");
+}
+
+/// The ripples move over a mesh that stays: a clip and a live view, which keep the scene from frame to frame, draw the picture of
+/// the moment, and no two moments share one.
+#[test]
+fn a_kept_scene_draws_the_ripples_of_the_moment() {
+	let studio = Studio::without_an_install("water-kept");
+	for map in 1..=24 {
+		studio.installed_flat(&format!("textures/water/normal_{map:02}.dds"), [128, 128, 128, 128 + 5 * map]);
+	}
+	let scene_at = |step: u32| {
+		let mut scene = pool(&studio, [0.0; 3], 1.0, 0.0, None, ambient, 10.0);
+		crate::scene::terrain::advance(&mut scene, step as f32 / 96.0);
+		scene
+	};
+	let water = |scene: &Scene| scene.parts.iter().find(|part| part.ripples.is_some()).expect("water").clone();
+	// (eight steps from a map to the next: 7 to 8 takes other maps, and so does 9 to 40)
+	let steps = [4u32, 5, 7, 8, 9, 40, 4];
+	let fresh = steps.map(|step| from_above(&studio, &scene_at(step), 70.0, None));
+	assert_eq!(fresh[0], fresh[6]);
+	assert!((0..5).all(|index| fresh[index] != fresh[index + 1]), "two moments share a picture");
+	for (name, kept) in [("a clip", ClipKept::new()), ("a live view", ClipKept::live())] {
+		for (step, fresh) in steps.iter().zip(&fresh) {
+			let (images, _) = studio.renderer.render_kept(&scene_at(*step), &[above(70.0, None)], &kept).unwrap();
+			assert!(images[0].rgba.as_chunks::<4>().0 == &fresh[..], "{name}, step {step}");
+		}
+	}
+	let diff = |a: u32, b: u32| classify_part_diff(&water(&scene_at(a)), &water(&scene_at(b)));
+	assert!(diff(4, 4) == PartDiff::Same);
+	assert!(diff(4, 5) == PartDiff::Fast { cframe: false, tiling: true, transparency: false }, "between the same two maps only the instance changes");
+	assert!(diff(7, 8) == PartDiff::Full, "other maps");
 }
