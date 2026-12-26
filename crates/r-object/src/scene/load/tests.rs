@@ -1,5 +1,26 @@
 	use super::split_path;
 
+	/// A binary model with any byte changed is refused or read, and one cut short at any byte is refused: never a panic.
+	#[test]
+	fn a_damaged_binary_model_is_refused() {
+		use rbx_dom_weak::{InstanceBuilder, WeakDom};
+		let mut dom = WeakDom::new(InstanceBuilder::new("DataModel"));
+		let model = dom.insert(dom.root_ref(), InstanceBuilder::new("Model").with_child(InstanceBuilder::new("Part").with_child(InstanceBuilder::new("Decal"))));
+		let mut whole = Vec::new();
+		rbx_binary::to_writer(&mut whole, &dom, &[model]).unwrap();
+		assert!(super::read_bytes(&whole).is_ok());
+		for at in 32..whole.len() {
+			let mut damaged = whole.clone();
+			damaged[at] ^= 1;
+			let _ = super::read_bytes(&damaged);
+		}
+		// (within the last chunk's `</roblox>` too)
+		for end in 14..whole.len() {
+			let error = format!("{:#}", super::read_bytes(&whole[..end]).err().unwrap());
+			assert_eq!(error, "binary model: the file is cut short", "{end} of {} bytes", whole.len());
+		}
+	}
+
 	/// A file whose ParticleEmitters mix the two generations of their texture: a writer that knows only
 	/// the old Texture (Lune 0.10.2's) saving a script-made emitter beside ones Studio saved with
 	/// TextureContent. The binary format holds a property for every instance of a class, so each emitter

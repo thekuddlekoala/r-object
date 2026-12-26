@@ -119,7 +119,10 @@ pub fn read_bytes(bytes: &[u8]) -> Result<Document> {
 	let reading = reading();
 	let mut dom = match scene.format {
 		r_object_archive::SceneFormat::Binary => {
-			rbx_binary::Deserializer::new().reflection_database(&reading.database).deserialize(bytes).map_err(|error| anyhow::anyhow!("binary model: {error}"))?
+			whole_chunks(bytes)?;
+			// (the reader panics on damage it doesn't check for, e.g. a parent that no chunk holds)
+			let read = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| rbx_binary::Deserializer::new().reflection_database(&reading.database).deserialize(bytes)));
+			read.map_err(|_| anyhow::anyhow!("binary model: the file is damaged"))?.map_err(|error| anyhow::anyhow!("binary model: {error}"))?
 		}
 		r_object_archive::SceneFormat::Xml => {
 			rbx_xml::from_reader(bytes, rbx_xml::DecodeOptions::new().reflection_database(&reading.database)).map_err(|error| anyhow::anyhow!("XML model: {error}"))?
@@ -136,6 +139,31 @@ pub fn read_bytes(bytes: &[u8]) -> Result<Document> {
 		super::environment::migrate_compatibility(&mut document.dom, referent);
 	}
 	Ok(document)
+}
+
+/// Refuses a binary model that ends within a chunk (a download cut short) or whose chunk headers are damaged: rbx_binary
+/// panics on some of these. The layout is the one its own src/chunk.rs reads.
+fn whole_chunks(bytes: &[u8]) -> Result<()> {
+	const FILE_HEADER: usize = 32;
+	const CHUNK_HEADER: usize = 16;
+	let mut rest = bytes.get(FILE_HEADER..).unwrap_or_default();
+	loop {
+		let Some((header, data)) = rest.split_at_checked(CHUNK_HEADER) else {
+			bail!("binary model: the file is cut short");
+		};
+		let number = |at: usize| u32::from_le_bytes([header[at], header[at + 1], header[at + 2], header[at + 3]]) as usize;
+		let (compressed, len, reserved) = (number(4), number(8), number(12));
+		if reserved != 0 {
+			bail!("binary model: the file is damaged");
+		}
+		let Some((_, next)) = data.split_at_checked(if compressed == 0 { len } else { compressed }) else {
+			bail!("binary model: the file is cut short");
+		};
+		if header.starts_with(b"END\0") {
+			return Ok(());
+		}
+		rest = next;
+	}
 }
 
 /// What an archive's reader reports, as a document's notes: content kept as opaque objects reads as
