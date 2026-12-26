@@ -1,0 +1,37 @@
+material,picture,studs a tile used,from the pictures alone,from the whole steps,step (1/n of a tile),agreement of the shifts with whole steps (1: all alike),how the size used was chosen
+Grass,top,16.84,16.86,,,,set to the nearest size measured from whole steps
+Grass,side,21.05,21.17,21.05,5,1.00,whole steps
+Grass,bottom,9.3,9.36,,,,pictures alone
+Slate,top,7.65,7.53,,,,pictures alone
+Concrete,top,8.42,8.42,8.42,5,1.00,whole steps
+Concrete,side,10.53,10.54,10.52,5,1.00,whole steps
+Brick,top,5.0,4.97,5.00,5,1.00,whole steps
+Sand,top,16.84,17.10,16.84,4,1.00,whole steps
+Sand,side,16.84,16.67,,,,set to the nearest size measured from whole steps
+WoodPlanks,top,5.0,4.97,5.00,2,1.00,whole steps
+Rock,top,7.65,7.72,,,,pictures alone
+Glacier,top,18.2,18.53,,,,pictures alone
+Glacier,side,21.05,20.99,,,,set to the nearest size measured from whole steps
+Glacier,bottom,18.2,18.10,,,,pictures alone
+Snow,top,14.04,13.97,,,,set to the nearest size measured from whole steps
+Sandstone,top,8.42,8.42,,,,set to the nearest size measured from whole steps
+Sandstone,side,14.04,13.97,14.04,2,1.00,whole steps
+Sandstone,bottom,9.35,9.30,9.35,10,0.97,whole steps
+Mud,top,14.04,14.11,14.04,10,0.93,whole steps
+Basalt,top,7.6,7.66,,,,pictures alone
+Ground,top,14.04,14.05,,,,set to the nearest size measured from whole steps
+CrackedLava,top,14.9,14.67,,,,pictures alone
+Asphalt,top,16.84,17.03,,,,set to the nearest size measured from whole steps
+Asphalt,side,21.05,21.06,,,,set to the nearest size measured from whole steps
+Cobblestone,top,18.21,18.24,18.21,4,1.00,whole steps
+Cobblestone,side,21.0,21.24,,,,pictures alone
+Ice,top,16.7,16.92,,,,pictures alone
+Ice,side,16.84,16.61,16.79,4,0.98,whole steps
+LeafyGrass,top,16.84,17.10,,,,set to the nearest size measured from whole steps
+LeafyGrass,side,16.84,16.81,16.84,4,1.00,whole steps
+Salt,top,18.2,18.37,,,,pictures alone
+Salt,side,21.0,21.05,,,,pictures alone
+Limestone,top,16.8,16.73,,,,pictures alone
+Limestone,side,16.84,16.61,16.84,2,1.00,whole steps
+Pavement,top,9.15,9.17,9.15,4,1.00,whole steps
+Pavement,side,9.15,9.09,9.15,4,1.00,whole steps

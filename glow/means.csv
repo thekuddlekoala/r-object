@@ -1,16 +1,16 @@
 material,colour,light,Studio R,Studio G,Studio B,r-object R,r-object G,r-object B
-CrackedLava,default,no light,21.0,4.6,1.9,19.8,4.5,2.0
-CrackedLava,default,ambient 64,22.7,5.1,2.2,21.4,4.9,2.2
-CrackedLava,default,ambient 128,27.6,6.4,2.9,26.2,6.4,2.9
-CrackedLava,default,ambient 255,43.7,11.6,6.1,42.2,11.7,5.7
-CrackedLava,default,sun only,39.4,17.9,14.3,38.2,17.9,14.2
-CrackedLava,default,sky only,25.9,7.8,4.9,24.7,7.8,4.6
-CrackedLava,31 63 213,no light,1.1,6.0,18.8,0.8,5.3,16.9
-CrackedLava,31 63 213,ambient 64,1.4,6.7,20.2,1.0,5.8,18.4
-CrackedLava,31 63 213,ambient 128,1.8,8.4,24.5,1.2,7.4,22.8
-CrackedLava,31 63 213,ambient 255,3.2,15.1,38.9,2.5,13.7,37.9
-CrackedLava,31 63 213,sun only,13.0,19.9,36.2,12.6,19.0,34.8
-CrackedLava,31 63 213,sky only,1.7,10.2,33.7,1.1,9.1,32.6
+CrackedLava,default,no light,21.0,4.6,1.9,19.3,4.4,1.9
+CrackedLava,default,ambient 64,22.7,5.1,2.2,20.9,4.8,2.1
+CrackedLava,default,ambient 128,27.6,6.4,2.9,25.7,6.2,2.8
+CrackedLava,default,ambient 255,43.7,11.6,6.1,41.8,11.6,5.6
+CrackedLava,default,sun only,39.4,17.9,14.3,37.8,17.8,14.2
+CrackedLava,default,sky only,25.9,7.8,4.9,24.2,7.7,4.6
+CrackedLava,31 63 213,no light,1.1,6.0,18.8,0.8,5.4,17.3
+CrackedLava,31 63 213,ambient 64,1.4,6.7,20.2,1.0,6.0,18.8
+CrackedLava,31 63 213,ambient 128,1.8,8.4,24.5,1.2,7.6,23.2
+CrackedLava,31 63 213,ambient 255,3.2,15.1,38.9,2.4,13.8,38.1
+CrackedLava,31 63 213,sun only,13.0,19.9,36.2,12.5,19.1,35.1
+CrackedLava,31 63 213,sky only,1.7,10.2,33.7,1.1,9.3,32.9
 Pavement,default,no light,0.0,0.0,0.0,0.0,0.0,0.0
 Pavement,default,ambient 64,6.6,7.2,5.4,6.7,6.9,5.7
 Pavement,default,ambient 128,24.2,26.3,19.6,24.5,24.9,20.6
